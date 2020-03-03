@@ -38,3 +38,10 @@ and
     ros2 run testbed_nodes testbed_robot r2 red_team -v
 
 Timing appears to be about 1.8 ms.
+
+Terminate processes by typing `exit` at the `mininet-wifi>` prompt.
+
+Next:
+
+* Capture timing
+* Improve spawning

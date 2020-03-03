@@ -19,3 +19,22 @@ Set up `mininet_runner.py` to start robots with roles.
 Run:
 
     sudo ./mininet_runner.py
+
+If the Mininet configuration gets broken (a previous run did not clean the network configuration), clean up:
+
+    sudo mn -c
+
+Early stages.  For now: start xterm for multiple stations:
+
+    sta1 xterm &
+    sta2 xterm &
+
+and start testbed on each:
+
+    ros2 run testbed_nodes testbed_robot r1 GS -v
+
+and
+
+    ros2 run testbed_nodes testbed_robot r2 red_team -v
+
+Timing appears to be about 1.8 ms.

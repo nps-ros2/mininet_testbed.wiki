@@ -1,7 +1,6 @@
 Welcome to the mininet_testbed wiki!
 
-To run:
-
+# Install
 Clone, have RSA key installed:
 
     mkdir ~/gits
@@ -12,7 +11,8 @@ or authenticate to push:
 
     git clone https://github.com/nps-ros2/mininet_testbed.git
 
-Build testbed:
+# Setup
+Build mininet_testbed:
 
     cd ~/gits/mininet_testbed/testbed
     colcon build
@@ -46,11 +46,12 @@ Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/c
     red_team,-1,0,0,false
     red_team,0,-1,0,false
 
+# Run
 Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics.  Use Sudo so that Mininet can configure the virtual network devices required for your scenario:
 
     cd ~/gits/mininet_testbed
     sudo ./mininet_runner.bash <scenario input> <log output>
 
-When ready, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), clean up:
+When ready, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), type this to clean up:
 
     sudo mn -c

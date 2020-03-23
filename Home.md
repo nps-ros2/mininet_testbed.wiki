@@ -14,6 +14,7 @@ Mininet_testbed works with ROS2.  Please install the latest ROS2 environment (ol
     sudo apt install ros-eloquent-desktop
     sudo apt install ros-eloquent-ros-base
     sudo apt install python3-argcomplete
+    sudo apt install python3-colcon-common-extensions
 
 and then run it:
 

@@ -1,20 +1,42 @@
 Welcome to the mininet_testbed wiki!
 
+# Requirements
+This Mininet testbed works with ROS2.  Install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/
+
+For Ubuntu 18 put this in a file called, for example, `install_ros2.bash`, and then run it:
+
+    # abort on error
+    set -e
+    
+    sudo apt update && sudo apt install curl gnupg2 lsb-release
+    curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+    sudo sh -c 'echo "deb http://packages.ros.org/ros2/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
+    sudo apt update
+    sudo apt install ros-eloquent-desktop
+    sudo apt install ros-eloquent-ros-base
+    sudo apt install python3-argcomplete
+
+Set up your environment by adding this to the bottom of your `.bashrc` file:
+
+    source /opt/ros/eloquent/setup.bash
+
+If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
+
 # Install
-Clone, have RSA key installed:
+Clone.  If you like to use your RSA keys:
 
     mkdir ~/gits
     cd ~/gits
     git clone git@github.com:nps-ros2/mininet_testbed.git
 
-or authenticate to push:
+or authenticate to push without RSA:
 
     git clone https://github.com/nps-ros2/mininet_testbed.git
 
 # Setup
 Build mininet_testbed:
 
-    cd ~/gits/mininet_testbed/testbed
+    cd ~/gits/mininet_testbed/src
     colcon build
 
 Add to `.bashrc`:

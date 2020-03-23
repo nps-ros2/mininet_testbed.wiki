@@ -1,6 +1,7 @@
 Welcome to the mininet_testbed wiki!
 
 # Requirements
+## ROS 2
 Mininet_testbed works with ROS2.  Please install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/.  For Ubuntu 18, you can put these ROS2 setup instructions in a file called, for example, `install_ros2.bash`:
 
     #!/bin/bash
@@ -25,6 +26,15 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
     source /opt/ros/eloquent/setup.bash
 
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
+
+## Mininet-WiFi
+Install Mininet-WiFi from its repository at https://github.com/intrig-unicamp/mininet-wifi:
+
+    mkdir ~/gits
+    cd ~/gits
+    git clone https://github.com/intrig-unicamp/mininet-wifi
+    cd mininet-wifi
+    sudo util/install.sh -Wlnfv
 
 # Install Mininet_testbed
 Clone this repository.  If you use RSA keys:
@@ -75,10 +85,10 @@ Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/s
     red_team,0,-1,0,false
 
 # Run
-Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics.  Use Sudo so that Mininet can configure the virtual network devices required for your scenario:
+Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario:
 
     cd ~/gits/mininet_testbed
-    sudo ./mininet_runner.bash <scenario input> <log output>
+    ./mininet_runner.bash <scenario input> <log output>
 
 When you have collected enough log data, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), type this to clean up:
 

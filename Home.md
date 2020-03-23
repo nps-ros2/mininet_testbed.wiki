@@ -23,17 +23,17 @@ Set up your environment by adding this to the bottom of your `.bashrc` file:
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
 # Install
-Clone.  If you like to use your RSA keys:
+Clone this repository.  If you like to use RSA keys:
 
     mkdir ~/gits
     cd ~/gits
     git clone git@github.com:nps-ros2/mininet_testbed.git
 
-or authenticate to push without RSA:
+or without RSA (authenticate to push):
 
     git clone https://github.com/nps-ros2/mininet_testbed.git
 
-# Setup
+# Mininet_testbed Setup
 Build mininet_testbed:
 
     cd ~/gits/mininet_testbed/src
@@ -41,9 +41,11 @@ Build mininet_testbed:
 
 Add to `.bashrc`:
 
-    source /opt/ros/crystal/setup.bash
-    source ~/gits/mininet_testbed/testbed/install/local_setup.bash
+    source ~/gits/mininet_testbed/src/install/local_setup.bash
 
+and open a new command window.
+
+# Scenario Setup
 Set up robot roles in your swarm scenario CSV setup file.  This file contains three parts: publishers, subscribers, and robots.
 
 * Publishers - Defines publisher subscriptions by role.
@@ -74,6 +76,6 @@ Once your swarm scenario is defined, run your simulation, providing the scenario
     cd ~/gits/mininet_testbed
     sudo ./mininet_runner.bash <scenario input> <log output>
 
-When ready, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), type this to clean up:
+When you have collected enough log data, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), type this to clean up:
 
     sudo mn -c

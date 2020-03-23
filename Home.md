@@ -17,7 +17,7 @@ Mininet_testbed works with ROS2.  Please install the latest ROS2 environment (ol
 
 and then run it:
 
-    ./install_ros2.bash
+     bash install_ros2.bash
 
 Set up your environment to access ROS2 by adding this to the bottom of your `.bashrc` file:
 

@@ -1,4 +1,4 @@
-This page documents some of the evolution of the Mininet testbed framework.  This page helps reduce clutter in other pages.
+This page documents some of the evolution of the Mininet testbed framework and is retained for reference.
 
 # An earlier version
 Set up robot roles, see `~/gits/mininet_testbed/csv_roles/*`.

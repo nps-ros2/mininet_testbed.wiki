@@ -5,6 +5,7 @@ Mininet-Wifi:
 * Mininet-Wifi citations: https://github.com/intrig-unicamp/mininet-wifi/wiki/Publications,-Citations-&-Users
 * Mininet-Wifi Users Manual https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view
 * Mininet-Wifi Wiki: https://mininet-wifi.github.io/
+* Mininet-Wifi GitHub: https://github.com/intrig-unicamp/mininet-wifi
 * Book on Mininet-Wifi: "Wireless Network Emulation with Mininet-WiFi"
 * Wifi mobility models: https://mininet-wifi.github.io/mobility/
 * Paper: "Mininet-WiFi: Emulating Software-Defined Wireless Networks": http://dl.ifip.org/db/conf/cnsm/cnsm2015sdn/1570196959.pdf

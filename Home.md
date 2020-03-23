@@ -26,7 +26,7 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
 # Install Mininet_testbed
-Clone this repository.  If you like to use RSA keys:
+Clone this repository.  If you use RSA keys:
 
     mkdir ~/gits
     cd ~/gits

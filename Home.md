@@ -1,9 +1,7 @@
 Welcome to the mininet_testbed wiki!
 
 # Requirements
-This Mininet testbed works with ROS2.  Install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/
-
-For Ubuntu 18 put this in a file called, for example, `install_ros2.bash`, and then run it:
+This Mininet testbed works with ROS2.  Install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/.  For Ubuntu 18, you can put these ROS2 setup instructions in a file called, for example, `install_ros2.bash`:
 
     # abort on error
     set -e
@@ -16,13 +14,17 @@ For Ubuntu 18 put this in a file called, for example, `install_ros2.bash`, and t
     sudo apt install ros-eloquent-ros-base
     sudo apt install python3-argcomplete
 
-Set up your environment by adding this to the bottom of your `.bashrc` file:
+and then run it:
+
+    ./install_ros2.bash
+
+Set up your environment to access ROS2 by adding this to the bottom of your `.bashrc` file:
 
     source /opt/ros/eloquent/setup.bash
 
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
-# Install
+# Install Mininet_testbed
 Clone this repository.  If you like to use RSA keys:
 
     mkdir ~/gits
@@ -33,7 +35,7 @@ or without RSA (authenticate to push):
 
     git clone https://github.com/nps-ros2/mininet_testbed.git
 
-# Mininet_testbed Setup
+# Build Mininet_testbed
 Build mininet_testbed:
 
     cd ~/gits/mininet_testbed/src
@@ -45,7 +47,7 @@ Add to `.bashrc`:
 
 and open a new command window.
 
-# Scenario Setup
+# Set up your Swarm Scenario
 Set up robot roles in your swarm scenario CSV setup file.  This file contains three parts: publishers, subscribers, and robots.
 
 * Publishers - Defines publisher subscriptions by role.

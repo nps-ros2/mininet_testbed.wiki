@@ -54,7 +54,7 @@ Set up robot roles in your swarm scenario CSV setup file.  This file contains th
 * Subscribers - Defines subscriber subscriptions by role.
 * Robots - Defines each robot in the swarm by role along with mobility specifications.  In future, this may include additional robot-specific information such as antenna characteristics.
 
-Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/csv_roles/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
+Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
     Publishers
     Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability

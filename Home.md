@@ -1,8 +1,9 @@
 Welcome to the mininet_testbed wiki!
 
 # Requirements
-This Mininet testbed works with ROS2.  Install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/.  For Ubuntu 18, you can put these ROS2 setup instructions in a file called, for example, `install_ros2.bash`:
+Mininet_testbed works with ROS2.  Please install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/.  For Ubuntu 18, you can put these ROS2 setup instructions in a file called, for example, `install_ros2.bash`:
 
+    #!/bin/bash
     # abort on error
     set -e
     

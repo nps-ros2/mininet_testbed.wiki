@@ -85,10 +85,12 @@ Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/s
     red_team,0,-1,0,false
 
 # Run
-Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario:
+Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics by typing: `./mininet_runner.bash <scenario input> <log output>`.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario.  For example for the `example1.csv` scenario provided type:
 
     cd ~/gits/mininet_testbed
-    ./mininet_runner.bash <scenario input> <log output>
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
+
+Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  For example batch-open an `xterm` window on station 0: `sta0 xterm &` to enter Ping commands (IP addresses start at 10.0.0.1).  Or open Wireshark for the network view at station 1: `sta1 wireshark`.
 
 When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 

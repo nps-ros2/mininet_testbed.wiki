@@ -90,7 +90,7 @@ Once your swarm scenario is defined, run your simulation, providing the scenario
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
-Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  For example batch-open an `xterm` window on station 0: `sta0 xterm &` to enter Ping commands (IP addresses start at 10.0.0.1).  Or open Wireshark for the network view at station 1: `sta1 wireshark`.
+Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  For example batch-open an `xterm` window on station 0: `sta0 xterm &` to enter Ping commands to other stations (IP addresses start at 10.0.0.1).  Or open Wireshark for the network view at station 1: `sta1 wireshark`.
 
 When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 

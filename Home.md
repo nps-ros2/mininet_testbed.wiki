@@ -28,7 +28,7 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
 ## Mininet-WiFi
-Install Mininet-WiFi from its repository at https://github.com/intrig-unicamp/mininet-wifi:
+Install Mininet-WiFi from source from its repository at https://github.com/intrig-unicamp/mininet-wifi:
 
     mkdir ~/gits
     cd ~/gits
@@ -36,7 +36,7 @@ Install Mininet-WiFi from its repository at https://github.com/intrig-unicamp/mi
     cd mininet-wifi
     sudo util/install.sh -Wlnfv
 
-# Install Mininet_testbed
+# Install mininet_testbed
 Clone this repository.  If you use RSA keys:
 
     mkdir ~/gits
@@ -47,7 +47,7 @@ or without RSA (authenticate to push):
 
     git clone https://github.com/nps-ros2/mininet_testbed.git
 
-# Build Mininet_testbed
+# Build mininet_testbed
 Build mininet_testbed:
 
     cd ~/gits/mininet_testbed/src
@@ -90,6 +90,6 @@ Once your swarm scenario is defined, run your simulation, providing the scenario
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash <scenario input> <log output>
 
-When you have collected enough log data, press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken (a previous run did not clean the network configuration), type this to clean up:
+When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c

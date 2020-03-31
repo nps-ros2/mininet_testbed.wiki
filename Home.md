@@ -66,6 +66,13 @@ Set up robot roles in your swarm scenario CSV setup file.  This file contains th
 * Subscribers - Defines subscriber subscriptions by role.
 * Robots - Defines each robot in the swarm by role along with mobility specifications.  In future, this may include additional robot-specific information such as antenna characteristics.
 
+History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
+
+* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
+* `Depth` defines history depth when `History` mode is `keep_last`.
+* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
+* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
+
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
     Publishers

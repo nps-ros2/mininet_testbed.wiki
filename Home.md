@@ -2,30 +2,13 @@ Welcome to the mininet_testbed wiki!
 
 # Requirements
 ## ROS 2
-Mininet_testbed works with ROS2.  Please install the latest ROS2 environment (older ROS2 may also work), see https://index.ros.org/doc/ros2/Installation/Eloquent/Linux-Install-Debians/.  For Ubuntu 18, you can put these ROS2 setup instructions in a file called, for example, `install_ros2.bash`:
+Install ROS2 Crystal:
 
-    #!/bin/bash
-    # abort on error
-    set -e
-    
     sudo apt update && sudo apt install curl gnupg2 lsb-release
-    curl -s https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
-    sudo sh -c 'echo "deb http://packages.ros.org/ros2/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
+    curl http://repo.ros2.org/repos.key | sudo apt-key add -
+    sudo sh -c 'echo "deb [arch=amd64,arm64] http://packages.ros.org/ros2/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
     sudo apt update
-    sudo apt install ros-eloquent-desktop
-    sudo apt install ros-eloquent-ros-base
-    sudo apt install python3-argcomplete
-    sudo apt install python3-colcon-common-extensions
-
-and then run it:
-
-     bash install_ros2.bash
-
-Set up your environment to access ROS2 by adding this to the bottom of your `.bashrc` file:
-
-    source /opt/ros/eloquent/setup.bash
-
-If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
+    sudo apt install ros-crystal-desktop
 
 ## Mininet-WiFi
 Install Mininet-WiFi from source from its repository at https://github.com/intrig-unicamp/mininet-wifi:

@@ -85,3 +85,9 @@ Once the mininet runner has configured the network and started the robots in the
 When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
+
+# Demo
+The `example1.csv` setup above configures the system to send 500 bytes from the ground station (`sta0`) to four listening robots (`sta1` to `sta4`) at 10 Hz.  It also starts Wireshark at `sta0`.  To observe flows, capture from the `sta0-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow at `sta0`.  After some traffic flow is captured, plot the traffic analytics specifying the capture file, the plot title text, and optionally the maximum latency, and the root name of the output file to write to:
+
+    cd ~/gits/mininet_testbed
+    ./plot_analytics _mininet_test_outfile out1

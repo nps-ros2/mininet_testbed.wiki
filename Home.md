@@ -60,7 +60,7 @@ Add to `.bashrc`:
 and open a new command window.
 
 # Set up your Swarm Scenario
-Set up robot roles in your swarm scenario CSV setup file.  This file contains three parts: publishers, subscribers, and robots.
+Set up robot roles in your swarm scenario using a CSV swarm setup file.  This file contains three parts: publishers, subscribers, and robots:
 
 * Publishers - Defines publisher subscriptions by role.
 * Subscribers - Defines subscriber subscriptions by role.

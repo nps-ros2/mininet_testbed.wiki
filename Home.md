@@ -111,5 +111,5 @@ Loss:
 [[plots/five_reliable_loss.png]]
 
 ## Discussion
-In this run, only two of the four listeners receive data.  They start receiving at about 40 seconds and stop receiving at about 130 seconds.  It would have been nice to see all of them receive, for them to receive sooner, and for them to not stop receiving.  ns-3 exhibited similar failures.
+In this run, only two of the four listeners receive data.  They start receiving at about 40 seconds and stop receiving at about 130 seconds.  It would have been nice to see all of them receive, for them to receive sooner, and for them to not stop receiving.  ns-3 exhibited similar failures but they are less extreme than with Mininet.
 

@@ -4,6 +4,11 @@ The `example1.csv` setup configures the system to send 500 bytes from the ground
     cd ~/gits/mininet_testbed
     ./plot_analytics _mininet_test_outfile five_reliable -w
 
+## Run
+
+    cd ~/gits/mininet_testbed
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
+
 ## Results
 
 Latency points:
@@ -66,6 +71,16 @@ Ten robots communicating circularly to the next using this scenario file:
     R8, R8_role,0.8,0,0,false
     R9, R9_role,0.9,0,0,false
     R10, R10_role,1.0,0,0,false
+
+## Run
+
+    cd ~/gits/mininet_testbed
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/circle_10.csv _mininet_test_circle_10
+
+## Plot
+
+     cd ~/gits/mininet_testbed
+    ./plot_analytics _mininet_test_circle_10 circle_10 -w
 
 Latency points:
 

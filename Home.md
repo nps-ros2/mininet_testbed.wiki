@@ -94,30 +94,4 @@ When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanl
 
     sudo mn -c
 
-# Demo
-The `example1.csv` setup above configures the system to send 500 bytes from the ground station (`sta0`) to four listening robots (`sta1` to `sta4`) at 10 Hz.  It also starts Wireshark at `sta0`.  To observe flows, capture from the `sta0-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow at `sta0`.  After some traffic flow is captured, plot the traffic analytics specifying the capture file, the plot title text, and optionally the maximum latency, and the root name of the output file to write to:
-
-    cd ~/gits/mininet_testbed
-    ./plot_analytics _mininet_test_outfile five_reliable -w
-
-## Results
-
-Latency points:
-
-[[plots/five_reliable_latency_points.png]]
-
-Throughput:
-
-[[plots/five_reliable_throughput.png]]
-
-Latency:
-
-[[plots/five_reliable_latency.png]]
-
-Loss:
-
-[[plots/five_reliable_loss.png]]
-
-## Discussion
-In this run, only two of the four listeners receive data.  They start receiving at about 40 seconds and stop receiving at about 130 seconds.  It would have been nice to see all of them receive, for them to receive sooner, and for them to not stop receiving.  ns-3 exhibited similar failures but they are less extreme than with Mininet.
-
+Demos are available here: [[Demos]].

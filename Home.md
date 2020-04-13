@@ -90,6 +90,12 @@ Once the mininet runner has configured the network and started the robots in the
 
       `R1 wireshark`
 
+Data that flows between packets is the following ROS message:
+
+    string publisher_name
+    uint32 tx_index
+    string message
+
 When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
@@ -99,11 +105,11 @@ In the example run above we generated data in CSV file `_mininet_test_outfile`. 
 
 * Transmit:
 
-      from, to, subscription, tx count, timestamp
+      from, to, subscription, tx index, timestamp
 
 * Receive:
 
-      from, to, subscription, tx count, rx count, message size, timestamp
+      from, to, subscription, tx index, rx index, message size, timestamp
 
 We post-process this CSV file using the `plot_analytics.py` tool, specifying the CSV file and plot name and optional parameters to specify maximum latency `-m`, bar period `-b`, and whether to save plots to files, `-w`.  Type `-h` for help.  This example plots `_mininet_test_outfile` and labels the plot `test`:
 

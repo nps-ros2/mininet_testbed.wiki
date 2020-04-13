@@ -1,13 +1,13 @@
-# DDS Broadcast
-The `example1.csv` setup configures the system to send 500 bytes from the ground station (`R1`) to four listening robots (`R2` to `R5`) at 10 Hz.  It also starts Wireshark at `R1`.  To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow at `R1`.  After some traffic flow is captured, plot the traffic analytics specifying the capture file, the plot title text.  Use optional parameters to specify maximum latency `-m`, bar period `-b`, and to write to file `-w`, type `-h` for help.  Here we plot from file `_mininet_test_outfile`:
-
-    cd ~/gits/mininet_testbed
-    ./plot_analytics.py _mininet_test_outfile five_reliable -w
-
-## Run
+# DDS Broadcast 4
+The `example1.csv` setup configures the system to send 500 bytes from the ground station (`R1`) to four listening robots (`R2` to `R5`) at 10 Hz.  It also starts Wireshark at `R1`.  Run it:
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
+
+To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow to and from `R1`.  After some traffic flow is captured, plot the traffic analytics specifying the capture file and the plot title text.  Here we plot from file `_mininet_test_outfile`, naming the graph `five_reliable`:
+
+    cd ~/gits/mininet_testbed
+    ./plot_analytics.py _mininet_test_outfile five_reliable -w
 
 ## Results
 

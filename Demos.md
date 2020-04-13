@@ -99,3 +99,13 @@ Loss:
 [[plots/circular_10_loss.png]]
 
 Note how communication starts up within ten seconds but fails after about six minutes.
+
+# Circular 50
+
+    cd ~/gits/mininet_testbed
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/circle_50.csv _mininet_test_circle_50
+
+## Plot
+
+     cd ~/gits/mininet_testbed
+    ./plot_analytics.py _mininet_test_circle_10 circle_10 -w

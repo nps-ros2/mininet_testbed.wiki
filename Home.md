@@ -84,7 +84,7 @@ Once the mininet runner has configured the network and started the robots in the
 
 * To batch-open an `xterm` window in R1's network namespace where you can enter Ping commands to other stations (IP addresses start at 10.0.0.1):
 
-      sta0 xterm &
+      R1 xterm &
 
 * To open Wireshark in R1's network namespace:
 

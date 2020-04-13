@@ -80,7 +80,7 @@ Once your swarm scenario is defined, run your simulation, providing the scenario
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
-Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  Station names are robot names.  Here are some example commands for the first station, robot name R1:
+Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  Station names are the robot names.  Here are some example commands for the first station, robot name R1:
 
 * To batch-open an `xterm` window in R1's network namespace where you can enter Ping commands to other stations (IP addresses start at 10.0.0.1):
 
@@ -93,5 +93,21 @@ Once the mininet runner has configured the network and started the robots in the
 When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
+
+# Analysis
+In the example run above we generated data in CSV file `_mininet_test_outfile`.  This contains CSV entries identifying every point transmitted to and every point received from:
+
+* Transmit:
+
+      from, to, subscription, tx count, timestamp
+
+* Receive:
+
+      from, to, subscription, tx count, rx count, message size, timestamp
+
+We post-process this CSV file using the `plot_analytics.py` tool, specifying the CSV file and plot name and optional parameters to specify maximum latency `-m`, bar period `-b`, and whether to save plots to files, `-w`.  Type `-h` for help.  This example plots `_mininet_test_outfile` and labels the plot `test`:
+
+    cd ~/gits/mininet_testbed
+    ./plot_analytics.py _mininet_test_outfile test
 
 Demos are available here: [[Demos]].

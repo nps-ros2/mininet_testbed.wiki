@@ -7,7 +7,7 @@ The `example1.csv` setup configures the system to send 500 bytes from the ground
 To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow to and from `R1`.  After some traffic flow is captured, plot the traffic analytics specifying the capture file and the plot title text.  Here we plot from file `_mininet_test_outfile`, naming the graph `five_reliable`:
 
     cd ~/gits/mininet_testbed
-    ./plot_analytics.py _mininet_test_outfile five_reliable -w
+    ./plot_analytics.py _mininet_test_outfile five_reliable -w five_reliable
 
 ## Results
 
@@ -80,7 +80,7 @@ Ten robots communicating circularly to the next using this scenario file:
 ## Plot
 
      cd ~/gits/mininet_testbed
-    ./plot_analytics.py _mininet_test_circle_10 circle_10 -w
+    ./plot_analytics.py _mininet_test_circle_10 circular_10 -w circular_10
 
 Latency points:
 

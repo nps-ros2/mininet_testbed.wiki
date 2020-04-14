@@ -1,5 +1,5 @@
 # Using ROS2 Eloquent
-Currently, ROS2 Eloquent does not appear to work with Mininet-Wifi.  This needs re-tested.  To work with Eloquent, port ROS2 Node interfaces `create_publisher` and `create_subscription` to handle new parameter requirements.
+It would be nice to use the latest ROS2 to examine latest QoS and Security provisions.  Currently, ROS2 Eloquent does not appear to work with Mininet-Wifi.  This needs re-tested.  To work with Eloquent, port ROS2 Node interfaces `create_publisher` and `create_subscription` to handle new parameter requirements.
 
 In the future, to install ROS2 Eloquent:
 
@@ -27,3 +27,11 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
     source /opt/ros/eloquent/setup.bash
 
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
+
+# Mininet-WiFi Hang
+When running with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was running Wireshark.  Attempts to close Wireshark hung.  Attempts to close the runner hung and attempts to clean up via `sudo mn -c` indicated:
+
+    *** Killing mac80211_hwsim
+    rmmod: ERROR: Module mac80211_hwsim is in use
+
+Attempts to re-start a new runner hung.

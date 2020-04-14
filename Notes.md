@@ -34,4 +34,4 @@ When running with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was runni
     *** Killing mac80211_hwsim
     rmmod: ERROR: Module mac80211_hwsim is in use
 
-Attempts to re-start a new runner hung.
+Attempts to re-start a new runner hung.  System shutdown failed on each wlan0: `No active IBSS STAs - trying to scan for other IBSS networks with same SSID (merge)` and `A stop job is running for WPA supplicant`.  Restart cleared the broken state.

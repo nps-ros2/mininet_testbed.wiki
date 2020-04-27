@@ -108,4 +108,4 @@ Note how communication starts up within ten seconds but fails after about six mi
 ## Plot
 
      cd ~/gits/mininet_testbed
-    ./plot_analytics.py _mininet_test_circle_50 circular_10 -w circular_50
+    ./plot_analytics.py _mininet_test_circle_50 circular_50 -w circular_50

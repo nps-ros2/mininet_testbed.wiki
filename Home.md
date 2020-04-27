@@ -10,6 +10,11 @@ Install ROS2 Crystal:
     sudo apt update
     sudo apt install ros-crystal-desktop
 
+Also, source the ROS2 Crystal setup script in order to set up environment variables required for working with ROS2 as described in https://github.com/nps-ros2/nps-ros2-examples/wiki/Installing-the-ROS2-Environment#set-global-variables.  Specifically, add this line near the bottom of your `~/.bashrc` file:
+
+    source /opt/ros/crystal/setup.bash
+
+
 ## Mininet-WiFi
 Install Mininet-WiFi from source from its repository at https://github.com/intrig-unicamp/mininet-wifi:
 

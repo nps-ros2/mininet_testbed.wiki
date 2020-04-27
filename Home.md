@@ -25,15 +25,15 @@ Install Mininet-WiFi from source from its repository at https://github.com/intri
     sudo util/install.sh -Wlnfv
 
 # Install mininet_testbed
-Clone this repository.  If you use RSA keys:
+Clone this repository:
 
     mkdir ~/gits
     cd ~/gits
-    git clone git@github.com:nps-ros2/mininet_testbed.git
-
-or without RSA (authenticate to push):
-
     git clone https://github.com/nps-ros2/mininet_testbed.git
+
+Developers who use RSA keys to authenticate may prefer to clone using git instead of https:
+
+    git clone git@github.com:nps-ros2/mininet_testbed.git
 
 # Build mininet_testbed
 Build mininet_testbed:

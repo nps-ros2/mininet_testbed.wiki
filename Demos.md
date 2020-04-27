@@ -98,14 +98,29 @@ Loss:
 
 [[plots/circular_10_loss.png]]
 
-Note how communication starts up within ten seconds but fails after about six minutes.
-
 # Circular 50
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/circle_50.csv _mininet_test_circle_50
 
 ## Plot
+Due to the large latencies, we adjust the maximum allowed latency from default 20 ms to 1,000,000 to view all latency values.
 
      cd ~/gits/mininet_testbed
-    ./plot_analytics.py _mininet_test_circle_50 circular_50 -w circular_50
+    ./plot_analytics.py _mininet_test_circle_50 circular_50 -w circular_50 -m 1000000
+
+Latency points:
+
+[[plots/circular_50_latency_points.png]]
+
+Throughput:
+
+[[plots/circular_50_throughput.png]]
+
+Latency:
+
+[[plots/circular_50_latency.png]]
+
+Loss:
+
+[[plots/circular_50_loss.png]]

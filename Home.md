@@ -52,17 +52,14 @@ Set up robot roles in your swarm scenario using a CSV swarm setup file.  This fi
 
 * Publishers - Defines publisher subscriptions by role.
 * Subscribers - Defines subscriber subscriptions by role.
-* Robots - Defines each robot in the swarm by role along with settings about the robot's Wifi station.  Here are some settings:
+* Robots - **See example Scenario files for current `Robots` syntax.  The following is for the future syntax and is not in place yet:** Defines each robot in the swarm by role along with settings about the robot's Wifi station.  Here are some settings:
   * `minv`, `maxv`: minimum and maximum velocity in meters.
   * `min_x`, `min_y`, `min_z`, `max_x`, `max_y`, `max_z`: box boundary in meters.
   * `min_wt`, `max_wt`: Wait time between movement in seconds.
-  * `position`: position in `'x,y,z'`.
+  * `position`: position in `'x;y;z'`.
   * `range`: range in meters.
 
-  Some other settings include nvif, passwd, encrypt, ipv6, mac, ip, antennaHeight, antennaGain, battery.
-
-
-mobility specifications.  In future, this may include additional robot-specific information such as antenna characteristics.
+  Some other settings include nvif, passwd, encrypt, ipv6, mac, ip, antennaHeight, antennaGain, battery.  For detail see mininet examples at `~gits/mininet-wifi/examples` and see mininet source code.
 
 History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
 

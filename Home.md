@@ -48,11 +48,23 @@ Add to `.bashrc`:
 and open a new command window.
 
 # Set up your Swarm Scenario
-Set up robot roles in your swarm scenario using a CSV swarm setup file.  This file contains three parts: publishers, subscribers, and robots:
+Set up robot roles in your swarm scenario using a CSV swarm setup file.  This file contains three parts: publisher definitions, subscriber definitions, and robot definitions.  Define publisher and subscriber roles that your robots will take on, then assign these roles to your robots.
 
-* Publishers - Defines publisher subscriptions by role.
-* Subscribers - Defines subscriber subscriptions by role.
-* Robots - **See example Scenario files for current `Robots` syntax.  The following is for the future syntax and is not in place yet:** Defines each robot in the swarm by role along with settings about the robot's Wifi station.  Here are some settings:
+* Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
+
+      Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+
+* Subscribers - Defines subscriber subscriptions by role.  Also defines the QoS policy for subscribing to the subscription.  Subscriber entries have this format:
+
+      Role, Subscription, History, Depth, Reliability, Durability
+
+* Robots - Defines robot names and the role the robots will take.  The current format is changing soon, but here it is:
+
+      Name,Role,X,Y,Z,Moves
+
+  Currently, Moves can only be "false".
+
+  In the future, robot node settings will be available.  Here are some settings:
   * `minv`, `maxv`: minimum and maximum velocity in meters.
   * `min_x`, `min_y`, `min_z`, `max_x`, `max_y`, `max_z`: box boundary in meters.
   * `min_wt`, `max_wt`: Wait time between movement in seconds.

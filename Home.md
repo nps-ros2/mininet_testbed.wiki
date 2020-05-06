@@ -48,55 +48,7 @@ Add to `.bashrc`:
 and open a new command window.
 
 # Set up your Swarm Scenario
-Set up robot roles in your swarm scenario using a CSV swarm setup file.  This file contains three parts: publisher definitions, subscriber definitions, and robot definitions.  Define publisher and subscriber roles that your robots will take on, then assign these roles to your robots.
-
-* Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
-
-      Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
-
-* Subscribers - Defines subscriber subscriptions by role.  Also defines the QoS policy for subscribing to the subscription.  Subscriber entries have this format:
-
-      Role, Subscription, History, Depth, Reliability, Durability
-
-* Robots - Defines robot names and the role the robots will take.  The current format is changing soon, but here it is:
-
-      Name,Role,X,Y,Z,Moves
-
-  Currently, Moves can only be "false".
-
-  In the future, robot node settings will be available.  Here are some settings:
-  * `minv`, `maxv`: minimum and maximum velocity in meters.
-  * `min_x`, `min_y`, `min_z`, `max_x`, `max_y`, `max_z`: box boundary in meters.
-  * `min_wt`, `max_wt`: Wait time between movement in seconds.
-  * `position`: position in `'x;y;z'`.
-  * `range`: range in meters.
-
-  Some other settings include nvif, passwd, encrypt, ipv6, mac, ip, antennaHeight, antennaGain, battery.  For detail see mininet examples at `~gits/mininet-wifi/examples` and see mininet source code.
-
-History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
-
-* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
-* `Depth` defines history depth when `History` mode is `keep_last`.
-* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
-* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
-
-Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
-
-    Publishers
-    Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
-    GS, odometry, 10, 500, keep_last, 0, reliable, volatile
-    
-    Subscribers
-    Role, Subscription, History, Depth, Reliability, Durability
-    red_team, odometry, keep_last, 0, reliable, volatile
-    
-    Robots
-    Role,X,Y,Z,Moves
-    GS,0,0,0,false
-    red_team,1,0,0,false
-    red_team,0,1,0,false
-    red_team,-1,0,0,false
-    red_team,0,-1,0,false
+Set up the robot roles and the network topology for your swarm, see [[Designing your Scenario]].
 
 # Run
 Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics by typing: `./mininet_runner.bash <scenario input> <log output>`.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario.  For example for the `example1.csv` scenario provided type:

@@ -66,7 +66,7 @@ Once the mininet runner has configured the network and started the robots in the
 
       `R1 wireshark`
 
-Data that flows between packets is the following ROS message:
+The following ROS message type is used for transferring data from publishers to subscribers:
 
     string publisher_name
     uint32 tx_index
@@ -77,7 +77,7 @@ When you have collected enough log data, type `exit` or press `Ctrl-C` to cleanl
     sudo mn -c
 
 # Analysis
-In the example run above we generated data in CSV file `_mininet_test_outfile`.  This contains CSV entries identifying every point transmitted to and every point received from:
+In the example run above we generated data in CSV output log file `_mininet_test_outfile`.  This contains CSV entries identifying every point transmitted to and every point received from.  Here are the transmit and receive fields that get written out:
 
 * Transmit:
 
@@ -87,7 +87,7 @@ In the example run above we generated data in CSV file `_mininet_test_outfile`. 
 
       from, to, subscription, tx index, rx index, message size, timestamp
 
-We post-process this CSV file using the `plot_analytics.py` tool, specifying the CSV file and plot name and optional parameters to specify maximum latency `-m`, bar period `-b`, and whether to save plots to files, `-w`.  Type `-h` for help.  This example plots `_mininet_test_outfile` and labels the plot `test`:
+We post-process this file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots `_mininet_test_outfile` and labels the plot `test`:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test

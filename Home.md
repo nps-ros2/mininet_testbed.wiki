@@ -38,12 +38,12 @@ Developers who use RSA keys to authenticate may prefer to clone using git instea
 # Build mininet_testbed
 Build mininet_testbed:
 
-    cd ~/gits/mininet_testbed/src
+    cd ~/gits/mininet_testbed/testbed_ws
     colcon build
 
 Add to `.bashrc`:
 
-    source ~/gits/mininet_testbed/src/install/local_setup.bash
+    source ~/gits/mininet_testbed/testbed_ws/install/local_setup.bash
 
 and open a new command window.
 

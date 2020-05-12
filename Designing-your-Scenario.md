@@ -1,9 +1,9 @@
-Your scenario consists of your network topology and the messages that communicate across this topology.  To define your scenario, identify the following:
+Your scenario consists of your network topology and the messages that communicate across this topology.  To define your scenario, identify the ROS2 messages that flow between robots and the network configuration of your swarm.  Then construct a CSV scenario file for configuring and modeling this scenario.
 
-1) The roles your scenario will offer and the publications and subscriptions each role will participate in.
-1) The stations and the linkage between each station.
+# Scenario File
+Your CSV scenario file defines publishers and subscribers by role, defines robots by role, and defines the stations, links, and other network properties for your swarm.  The file is broken into sectioins, where each section has a section title, section header, and scenario information for that section.  Publishers, Subscribers, and Robots define the ROS2 messages and the roles the robots in your swarm will take on.  The other sections define your network configuration and settings for Mininet-WiFi.
 
-Define your swarm scenario by constructing a CSV scenario file.  This file defines publishers and subscribers by role, defines the robots by role, and defines the stations, links, and other network properties for your swarm.  The file is broken into sectioins, where each section has a section title, section header, and scenario information for that section.  Here are the sections:
+## ROS2 Properties
 
 * Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
 
@@ -19,6 +19,15 @@ Define your swarm scenario by constructing a CSV scenario file.  This file defin
 
       Robots
       Name, Role
+
+History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
+
+* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
+* `Depth` defines history depth when `History` mode is `keep_last`.
+* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
+* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
+
+## Network Properties
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
@@ -49,6 +58,9 @@ Define your swarm scenario by constructing a CSV scenario file.  This file defin
 
   See `setMobilityModel` in the examples in the mininet-wifi repository.
 
+## Mininet-WiFi Settings
+These settings configure the Mininet-Wifi plot graph and mininet-specific logs.
+
 * Plot Graph - How to plot the real-time mobility graph:
 
       Plot Graph
@@ -61,13 +73,7 @@ Define your swarm scenario by constructing a CSV scenario file.  This file defin
       Log Level
       Level
 
-History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
-
-* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
-* `Depth` defines history depth when `History` mode is `keep_last`.
-* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
-* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
-
+# Example
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
     Publishers
@@ -112,4 +118,7 @@ Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/s
     Plot Graph
     param=value, ...
     min_x=-2, min_y=-2, max_x=2, max_y=2
-
+    
+    Log Level
+    Level
+    info

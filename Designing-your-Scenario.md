@@ -1,9 +1,9 @@
 Your scenario consists of your network topology and the messages that communicate across this topology.  To define your scenario, identify the following:
 
-1) The stations and the linkage between each station.
 1) The roles your scenario will offer and the publications and subscriptions each role will participate in.
+1) The stations and the linkage between each station.
 
-Your scenario consists of a CSV file that defines specific components that collectively model your swarm.  Each component has a section title and a header.  Here are the components:
+Define your swarm scenario by constructing a CSV scenario file.  This file defines publishers and subscribers by role, defines the robots by role, and defines the stations, links, and other network properties for your swarm.  The file is broken into sectioins, where each section has a section title, section header, and scenario information for that section.  Here are the sections:
 
 * Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
 
@@ -18,9 +18,9 @@ Your scenario consists of a CSV file that defines specific components that colle
 * Robots - Defines robot names and the role the robots will take:
 
       Robots
-      Name,Role
+      Name, Role
 
-* Stations - Location information about each robot:
+* Stations - Station definitions for each robot such as location for fixed-location stations:
 
       Stations
       Name, param=value, ...
@@ -55,6 +55,11 @@ Your scenario consists of a CSV file that defines specific components that colle
       param=value, ...
 
   See `plotGraph` in the examples in the mininet-wifi repository.
+
+* Log Level - The level of detail for mininet-WiFi to log at:
+
+      Log Level
+      Level
 
 History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
 

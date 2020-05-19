@@ -39,7 +39,17 @@ Attempts to re-start a new runner hung.  System shutdown failed on each wlan0: `
 # Install / Uninstall
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 
+Specifically:
+
+    mkdir gits
+    cd gits
+    git clone https://github.com/intrig-unicamp/mininet-wifi
+    cd mininet-wifi
+    git checkout v2.4.3
+    sudo util/install.sh -Wlnfv
+
 Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`
+
 Uninstall: https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
 
     sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*

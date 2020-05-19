@@ -37,8 +37,9 @@ When running with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was runni
 Attempts to re-start a new runner hung.  System shutdown failed on each wlan0: `No active IBSS STAs - trying to scan for other IBSS networks with same SSID (merge)` and `A stop job is running for WPA supplicant`.  Restart cleared the broken state.
 
 # Install / Uninstall
-Install: see https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
+Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 
+Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`
 Uninstall: https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
 
     sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*

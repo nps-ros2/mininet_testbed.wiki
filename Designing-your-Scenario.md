@@ -7,18 +7,15 @@ Your CSV scenario file defines publishers and subscribers by role, defines robot
 
 * Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
 
-      Publishers
-      Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+      Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
 
 * Subscribers - Defines subscriber subscriptions by role.  Also defines the QoS policy for subscribing to the subscription.  Subscriber entries have this format:
 
-      Subscribers
-      Role, Subscription, History, Depth, Reliability, Durability
+      Subscriber, Role, Subscription, History, Depth, Reliability, Durability
 
 * Robots - Defines robot names and the role the robots will take:
 
-      Robots
-      Name, Role
+      Robot, Name, Role
 
 History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
 
@@ -31,30 +28,25 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
-      Stations
-      Name, param=value, ...
+      Station, Name, param=value, ...
 
   For example settings, see `addStation` in the examples in the mininet-wifi repository.
 
 * Links - Radio link information for the network link on each robot:
 
-      Links
-      Name, param=value, ...
-
+      Link, Name, param=value, ...
 
   For example settings, see `addLink` in the examples in the mininet-wifi repository.
 
 * Propagation Model - The radio signal propagation model:
 
-      Propagation Model
-      param=value, ...
+      Propagation Model, param=value, ...
 
   See `setPropagationModel` in the examples in the mininet-wifi repository.
 
 * Mobility Model - The mobility model:
 
-      Mobility Model
-      param=value, ...
+      Mobility Model, param=value, ...
 
   See `setMobilityModel` in the examples in the mininet-wifi repository.
 
@@ -63,62 +55,44 @@ These settings configure the Mininet-Wifi plot graph and mininet-specific logs.
 
 * Plot Graph - How to plot the real-time mobility graph:
 
-      Plot Graph
-      param=value, ...
+      Plot Graph, param=value, ...
 
   See `plotGraph` in the examples in the mininet-wifi repository.
 
 * Log Level - The level of detail for mininet-WiFi to log at:
 
-      Log Level
-      Level
+      Log Level, Level
 
 # Example
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
-    Publishers
-    Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
-    GS, odometry, 10, 500, keep_last, 0, reliable, volatile
+    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
     
-    Subscribers
-    Role, Subscription, History, Depth, Reliability, Durability
-    red_team, odometry, keep_last, 0, reliable, volatile
+    # Subscribers, Role, Subscription, History, Depth, Reliability, Durability
+    Subscriber, red_team, odometry, keep_last, 0, reliable, volatile
     
-    Robots
-    Name, Role
-    R1, GS
-    R2, red_team
-    R3, red_team
-    R4, red_team
-    R5, red_team
+    # Robot, Name, Role
+    Robot, R1, GS
+    Robot, R2, red_team
+    Robot, R3, red_team
+    Robot, R4, red_team
+    Robot, R5, red_team
     
-    Stations
-    Name, param=value, ...
-    R1, range=100, position=0;0;0
-    R2, range=100, position=1;0;0
-    R3, range=100, position=0;1;0
-    R4, range=100, position=-1;0;0
-    R5, range=100, position=0;-1;0
+    # Station, Name, param=value, ...
+    Station, R1, range=100, position=0;0;0
+    Station, R2, range=100, position=1;0;0
+    Station, R3, range=100, position=0;1;0
+    Station, R4, range=100, position=-1;0;0
+    Station, R5, range=100, position=0;-1;0
     
-    Links
-    Name, param=value, ...
-    R1, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    R2, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    R3, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    R4, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    R5, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    # Link, Name, param=value, ...
+    Link, R1, cls=adhoc, intf=R1-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    Link, R2, cls=adhoc, intf=R2-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    Link, R3, cls=adhoc, intf=R3-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    Link, R4, cls=adhoc, intf=R4-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    Link, R5, cls=adhoc, intf=R5-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
     
-    Propagation Model
-    param=value, ...
-    model=logDistance, exp=4
+    Propagation Model, model=logDistance, exp=4
+    Plot Graph, min_x=-2, min_y=-2, max_x=2, max_y=2
     
-    Mobility Model
-    param=value, ...
-    
-    Plot Graph
-    param=value, ...
-    min_x=-2, min_y=-2, max_x=2, max_y=2
-    
-    Log Level
-    Level
-    info

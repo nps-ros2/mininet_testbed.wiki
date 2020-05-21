@@ -50,18 +50,13 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 
   See `setMobilityModel` in the examples in the mininet-wifi repository.
 
-## Mininet-WiFi Settings
-These settings configure the Mininet-Wifi plot graph and mininet-specific logs.
+  Alternative to Mobility Model, we can define start and stop points for individual robots using `Start Mobility`, `Mobility`, and `Stop Mobility`, see example usage in the mininet-wifi repository.
 
 * Plot Graph - How to plot the real-time mobility graph:
 
       Plot Graph, param=value, ...
 
   See `plotGraph` in the examples in the mininet-wifi repository.
-
-* Log Level - The level of detail for mininet-WiFi to log at:
-
-      Log Level, Level
 
 # Example
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:

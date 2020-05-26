@@ -115,7 +115,3 @@ The above setup is sufficient for configuring a topology with stations.  You may
   An example file is provided at `mininet_testbed/scenarios/adhoc.py`.  Invoke it as follows:
 
       ./mininet_runner.bash scenarios/adhoc.csv zah -t "scenarios/adhoc.py -a"
-
-
-
-  Reconfigure

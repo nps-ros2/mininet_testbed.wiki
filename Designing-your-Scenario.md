@@ -120,10 +120,33 @@ Once enough data is collected, analysis may be performed by typing
     ./plot_analytics.py adhoc_output_log adhoc_example
 
 ## CSV-defined communication and ad-hoc network
-Consisting only of stations and links, the ad-hoc network may also be defined completely in the CSV file, see `scenarios/adhoc.csv`.
+Because the ad-hoc network only has station nodes, it is defined completely in CSV file `scenarios/adhoc.csv`:
 
-## ad-hoc network in CSV
-Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
+    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
+    
+    # Subscriber, Role, Subscription, History, Depth, Reliability, Durability
+    Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
+    
+    # Robot, Name, Role
+    Robot, sta1, GS
+    Robot, sta2, red_team
+    Robot, sta3, red_team
+    
+    # Station, Name, param=value, ...
+    Station, sta1, position=10;10;0, range=100
+    Station, sta2, position=50;10;0, range=100
+    Station, sta3, position=90;10;0, range=100
+    
+    # Link, Name, param=value, ...
+    Link, sta1, cls=adhoc, intf=sta1-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    Link, sta2, cls=adhoc, intf=sta2-wlan0, ssid=adhocNet, mode=g, channel=5
+    Link, sta3, cls=adhoc, intf=sta3-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
+    
+    Propagation Model, model=logDistance, exp=4
+
+## Example 1
+Because `scenarios/example1` only has station nodes, it is defined completely in a CSV file.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
     # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
@@ -155,27 +178,3 @@ Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/s
     Propagation Model, model=logDistance, exp=4
     Plot Graph, min_x=-2, min_y=-2, max_x=2, max_y=2
     
-# Scenario File with Coded Topology
-The above setup is sufficient for configuring a topology with stations.  You may code any network configuration that Mininet-WiFi supports using ROS2 properties in a scenario file and Network properties in a Python code file.  The robot names in your scenario file must match names used in the code, for example `sta1`.
-
-* ROS2 Properties: Define your publishers, subscribers, and robots using the scenario properties for these, described above.
-* Network Properties: Define your network topology using Python code.  As a starting point, please see the examples in the `mininet-wifi/examples` directory.  Here are the steps:
-  * Look for examples of configurations similar to your target scenario in the `mininet-wifi/examples` directory.  Network property setup happens in the `topology` function.
-  * Modify the topology or pick an existing topology.
-  * Remove the bottom port that starts the command line interpreter (CLI) and stops the network.  These lines might look as follows:
-
-        info("*** Running CLI\n")
-        CLI_wifi(net)
-            
-        info("*** Stopping network\n")
-        net.stop()
-
-  * Add this line at the bottom of the `topology` function to return the network object back to `mininet_runner` so it can start the robots:
-
-        return net
-
-  Once your Python file is set up, invoke `mininet_runner.bash` passing it the `-t "args..."` argument indicating that the topology comes from your code.
-
-  An example file is provided at `mininet_testbed/scenarios/adhoc.py`.  Invoke it as follows:
-
-      ./mininet_runner.bash scenarios/adhoc.csv zah -t "scenarios/adhoc.py -a"

@@ -1,9 +1,10 @@
-Your scenario consists of your network topology and the messages that communicate across this topology.  To define your scenario, identify the ROS2 messages that flow between robots and the network configuration of your swarm.  Then construct a CSV scenario file for configuring and modeling this scenario.
+Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Then construct your scenario model by creating your communication and network components:
 
-# Scenario File
-Your CSV scenario file defines publishers and subscribers by role, defines robots by role, and defines the stations, links, and other network properties for your swarm.  The file is broken into sectioins, where each section has a section title, section header, and scenario information for that section.  Publishers, Subscribers, and Robots define the ROS2 messages and the roles the robots in your swarm will take on.  The other sections define your network configuration and settings for Mininet-WiFi.
+# CSV Communication Setup
+We model communication flows between robots by composing ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  The publications and subscriptions a robot uses depends on its role.  We simulate publications by defining publication frequency and publication size in a CSV file.  We also define the QoS policy to use for publishers and subscribers.  Because robots have roles, we assign specific publications and subscriptions to roles.  We then assign these roles to robots.  A given robot runs on a specific network node.
 
-## ROS2 Properties
+## Communication properties
+We define communication properties in a CSV file.  These properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
 
 * Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
 
@@ -25,7 +26,37 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 * `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
 ## Network Properties
+We define complex networks using miniedit, which is packaged with mininet-wifi.  We could also use VDN.  For references, please see https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
 
+### Using miniedit
+We can define complex network configurations using the miniedit GUI which is packaged with mininet-wifi.  Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
+
+* Start miniedit:
+
+      ~/gits/mininet-wifi/examples/miniedit.py
+
+* Build the adhoc example:
+  * Click the station (laptop) icon
+  * Click three places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
+  * Click the link (line) icon
+  * For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
+  * Click the selection (arrow) icon
+  * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
+  * Save the network as a Python script by selecting the File menu and selecting Export level 2 script.
+* Make the saved script compatible with the mininet_runner tool:
+  * Using an editor, comment out the lines near the bottom which start the command line interpreter and then stop the network:
+
+        # CLI_wifi(net)
+        # net.stop()
+
+    and add this line in its place:
+
+        return net
+
+  * Save this modified file.
+
+### Using CSV Rows
+For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file using the following entries:
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
       Station, Name, param=value, ...
@@ -58,7 +89,8 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 
   See `plotGraph` in the examples in the mininet-wifi repository.
 
-# Example
+# Examples
+## ad-hoc network in CSV
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
     # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability

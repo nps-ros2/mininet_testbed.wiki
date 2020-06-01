@@ -1,6 +1,6 @@
 Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Then construct your scenario model by creating your communication and network components:
 
-# CSV Communication Setup
+# CSV Scenario Communication Setup
 We model communication flows between robots by composing ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  The publications and subscriptions a robot uses depends on its role.  We simulate publications by defining publication frequency and publication size in a CSV file.  We also define the QoS policy to use for publishers and subscribers.  Because robots have roles, we assign specific publications and subscriptions to roles.  We then assign these roles to robots.  A given robot runs on a specific network node.
 
 ## Communication properties
@@ -26,7 +26,7 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 * `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
 ## Network Properties
-We define complex networks using miniedit, which is packaged with mininet-wifi.  We could also use VDN.  For references, please see https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
+We define complex networks using miniedit, which is packaged with mininet-wifi.  We could also use VDN but that requires separate setup.  For references, please see https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
 
 ### Using miniedit
 We can define complex network configurations using the miniedit GUI which is packaged with mininet-wifi.  Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
@@ -56,7 +56,8 @@ We can define complex network configurations using the miniedit GUI which is pac
   * Save this modified file.
 
 ### Using CSV Rows
-For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file using the following entries:
+For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding the following entries, which are ignored when using GUI-generated code:
+
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
       Station, Name, param=value, ...
@@ -90,6 +91,37 @@ For ad-hoc networks, we can define stations, links, radio propagation, robot mob
   See `plotGraph` in the examples in the mininet-wifi repository.
 
 # Examples
+## CSV-defined communication with GUI-built ad-hoc network
+Publisher and subscriber roles are defined for ground station GS and team red_team for robots sta1, sta2, and sta3 in these lines of `scenarios/adhoc.csv`:
+
+    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
+    
+    # Subscriber, Role, Subscription, History, Depth, Reliability, Durability
+    Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
+    
+    # Robot, Name, Role
+    Robot, sta1, GS
+    Robot, sta2, red_team
+    Robot, sta3, red_team
+
+File `scenarios/adhoc.py` was created as shown above, with station coordinates modified so the stations are in range.
+
+This is then run by typing the following:
+
+    cd ~/gits/mininet_testbed
+    ./mininet_runner.bash -s scenarios/adhoc.py scenarios/adhoc.csv adhoc_output_log
+
+where the `-s` option instructs `mininet_runner.py` to only use publisher, subscriber, and robot definitions and to take network setup instructions from the Python setup script.
+
+Once enough data is collected, analysis may be performed by typing
+
+    cd ~/gits/mininet_testbed
+    ./plot_analytics.py adhoc_output_log adhoc_example
+
+## CSV-defined communication and ad-hoc network
+Consisting only of stations and links, the ad-hoc network may also be defined completely in the CSV file, see `scenarios/adhoc.csv`.
+
 ## ad-hoc network in CSV
 Here is the mininet_testbed's example swarm defined at `~/gits/mininet_testbed/scenarios/example1.csv`.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 

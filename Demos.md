@@ -130,6 +130,7 @@ Loss:
 [[plots/circular_10_loss.png]]
 
 # Circular 50
+Please avoid running this example because it hangs Wireshark and hangs network teardown, likely because of some network resource deadlock that requires a hard reboot.
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/circle_50.csv _mininet_test_circle_50

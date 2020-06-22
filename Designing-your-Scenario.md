@@ -55,7 +55,7 @@ We can define complex network configurations using the miniedit GUI which is pac
 
   * Save this modified file.
 
-### Using CSV Rows
+### Writing CSV Rows
 For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding the following entries, which are ignored when using GUI-generated code:
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:

@@ -41,9 +41,17 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
 # Mininet-WiFi
+## Upgrade version
 The mininet testbed is set up to work with Mininet-WiFi v2.4.3.  It should be upgraded to v2.5.0.
 
-## Install / Uninstall Mininet-WiFi
+### Uninstall v2.4.3
+Ref. https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
+
+    sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*
+
+Also remove or rename the `~/git/mininet-wifi` repository rather than using checkout to rebuild from this; previously built content makes the rebuild break.
+
+## Install Mininet-WiFi v2.5
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 
 Specifically:
@@ -52,14 +60,11 @@ Specifically:
     cd gits
     git clone https://github.com/intrig-unicamp/mininet-wifi
     cd mininet-wifi
-    git checkout v2.4.3      # or leave out for latest v2.5+
     sudo util/install.sh -Wlnfv
 
+Test: Type `mn --version` to observe that version 2.5 is in use.
+
 Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`
-
-Uninstall: https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
-
-    sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*
 
 ## Mininet-WiFi Hang
 When running with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was running Wireshark.  Attempts to close Wireshark hung.  Attempts to close the runner hung and attempts to clean up via `sudo mn -c` indicated:

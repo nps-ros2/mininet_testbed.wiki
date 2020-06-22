@@ -41,7 +41,7 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
 # Mininet-WiFi
-The mininet testbed is set up to work with Mininet-WiFi v2.4.3.  It should be upgraded to v3.0.0.
+The mininet testbed is set up to work with Mininet-WiFi v2.4.3.  It should be upgraded to v2.5.0.
 
 ## Install / Uninstall Mininet-WiFi
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
@@ -52,7 +52,7 @@ Specifically:
     cd gits
     git clone https://github.com/intrig-unicamp/mininet-wifi
     cd mininet-wifi
-    git checkout v2.4.3      # or leave out for v3.0.0
+    git checkout v2.4.3      # or leave out for latest v2.5+
     sudo util/install.sh -Wlnfv
 
 Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`

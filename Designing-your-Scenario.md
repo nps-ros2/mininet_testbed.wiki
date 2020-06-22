@@ -44,9 +44,9 @@ We can define complex network configurations using the miniedit GUI which is pac
   * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
   * Save the network as a Python script by selecting the File menu and selecting Export level 2 script.
 * Make the saved script compatible with the mininet_runner tool:
-  * Using an editor, comment out the lines near the bottom which start the command line interpreter and then stop the network:
+  * Using an editor, comment out the lines near the bottom which start the command line interpreter and then stop the network (older mininet-wifi 2.4.3 used `CLI_wifi(net)`):
 
-        # CLI_wifi(net)
+        # CLI(net)
         # net.stop()
 
     and add this line in its place:

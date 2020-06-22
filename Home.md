@@ -24,7 +24,7 @@ Install Mininet-WiFi v2.5+ from source from its repository at https://github.com
     cd mininet-wifi
     sudo util/install.sh -Wlnfv
 
-# Install mininet_testbed
+## mininet_testbed
 Clone this repository:
 
     mkdir ~/gits
@@ -35,7 +35,7 @@ Developers who use RSA keys to authenticate may prefer to clone using git instea
 
     git clone git@github.com:nps-ros2/mininet_testbed.git
 
-# Build mininet_testbed
+## Build mininet_testbed
 Build mininet_testbed:
 
     cd ~/gits/mininet_testbed/testbed_ws
@@ -56,28 +56,12 @@ Once your swarm scenario is defined, run your simulation, providing the scenario
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
-Once the mininet runner has configured the network and started the robots in their respective network namespaces, it enters the Mininet command line interface (CLI).  From here you can spawn commands on specific stations.  Station names are the robot names.  Here are some example commands for the first station, robot name R1:
-
-* To batch-open an `xterm` window in R1's network namespace where you can enter Ping commands to other stations (IP addresses start at 10.0.0.1):
-
-      R1 xterm &
-
-* To open Wireshark in R1's network namespace:
-
-      `R1 wireshark`
-
-The following ROS message type is used for transferring data from publishers to subscribers:
-
-    string publisher_name
-    uint32 tx_index
-    string message
-
 When you have collected enough log data, type `exit` or press `Ctrl-D` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
 
-# Analysis
-In the example run above we generated data in CSV output log file `_mininet_test_outfile`.  This contains CSV entries identifying every point transmitted to and every point received from.  Here are the transmit and receive fields that get written out:
+## Packet log
+The mininet runner logs information that flows between robots.  In the example run above we generated data in output log file `_mininet_test_outfile`.  This log file contains CSV entries for each message transmitted and each message received.  Here are the transmit and receive fields that get written to the log:
 
 * Transmit:
 
@@ -87,7 +71,26 @@ In the example run above we generated data in CSV output log file `_mininet_test
 
       from, to, subscription, tx index, rx index, message size, timestamp
 
-We post-process this file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots latency and loss characteristics captured in log file  `_mininet_test_outfile` and labels the plot `test`:
+## Message structure
+To manage logging for analysis, transmitted data includes the publisher name and the transmit index.  As a result, the actual payload size is the requested size plus the length of the publisher name plus four bytes for the transmit index.  Here is the `TestbedMessage.msg` file that defines the message content that is transferred from publishers to subscribers:
+
+    string publisher_name
+    uint32 tx_index
+    string message
+
+## The CLI
+Once the mininet runner has configured the network and started the robots in their respective network namespaces, it opens the Mininet command line interface (CLI).  From here you can spawn commands that run on specific stations, where station names are robot names.  This allows experimentation on nodes while the simulation is running.  Here are some example commands run at the station assigned to robot R1:
+
+* Batch-open an `xterm` window in R1's network namespace where you can for example enter Ping commands to other stations (default IP addresses start at 10.0.0.1):
+
+      R1 xterm &
+
+* Open Wireshark in R1's network namespace:
+
+      R1 wireshark
+
+# Analysis
+We post-process the mininet_runner log file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots the latency and loss characteristics captured in the example log file `_mininet_test_outfile`, above, and labels the plot `test`:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test
@@ -95,7 +98,7 @@ We post-process this file using the `plot_analytics.py` tool, specifying the out
 Some example demos are presented here: [[Demos]].
 
 # Limitations
-There are limitations in modeling network behavior.  These limitations become dramatic when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
+There are inherent limitations in modeling network behavior.  These limitations become dramatic when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
 
 * Modeling the whole network within operating system's networking system.
 * How the WiFi devices are simulated.
@@ -103,4 +106,4 @@ There are limitations in modeling network behavior.  These limitations become dr
 * Limitations of modeling all this on one computer.
 * Undue congestion when transmit times are not randomly staggered.
 
-An approach might be to start small and increase network load, being alert to limitations of the modeled network and the network modeler.
+An approach for working alongside these limitations might be to start small and increase network size and load, being alert to limitations of the modeled network and the network modeler.

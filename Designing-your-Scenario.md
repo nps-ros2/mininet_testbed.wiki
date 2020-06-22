@@ -6,19 +6,32 @@ We model communication flows between robots by composing ROS2 messages that flow
 ## Defining Communication properties
 We define communication properties in a CSV file.  These properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
 
-* Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
+* **Publisher** - Define publisher subscriptions by role.  Also defines the QoS policy (defined below) for publishing the subscription.  Publisher entries have this format:
 
       Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
 
-* Subscribers - Defines subscriber subscriptions by role.  Also defines the QoS policy for subscribing to the subscription.  Subscriber entries have this format:
+  This example defines a publisher role for a `red_team` robot where `odometry` messages are simulated by transmitting 10 bytes at 500 Hz using a QoS policy of `keep_last, 0, reliable, volatile`:
+
+      Publisher, red_team, odometry, 10, 500, keep_last, 0, reliable, volatile
+
+* **Subscriber** - Define subscriber subscriptions by role.  Also defines the QoS policy (defined below) for the subscription.  Subscriber entries have this format:
 
       Subscriber, Role, Subscription, History, Depth, Reliability, Durability
 
-* Robots - Defines robot names and the role the robots will take:
+  This example defines a subscriber role for Ground Station `GS` "robots" for receiving `odometry` data using a QoS policy of `keep_last, 0, reliable, volatile`:
+
+      Subscriber, GS, odometry, keep_last, 0, reliable, volatile
+
+* **Robot** - Define robot names and the role the robots will take:
 
       Robot, Name, Role
 
-History, depth, reliability, and durability define the QoS policy, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
+  This example assigns robot `R1` to the `GS` role:
+
+      Robot, R1, GS
+
+### QoS Policy
+The QoS policy consists of settings for History, Depth, Reliability, and Durability, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
 
 * `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
 * `Depth` defines history depth when `History` mode is `keep_last`.

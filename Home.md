@@ -52,7 +52,7 @@ and open a new command window.
 Set up the robot roles and the network topology for your swarm, see [[Designing your Scenario]].
 
 # Run
-Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics by typing: `./mininet_runner.bash <scenario input> <log output>`.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario.  For example for the `example1.csv` scenario provided type:
+Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics by typing: `./mininet_runner.bash [-s <script setup file>] <scenario input> <log output>`.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario.  For example for the `example1.csv` scenario provided type:
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
@@ -88,7 +88,7 @@ In the example run above we generated data in CSV output log file `_mininet_test
 
       from, to, subscription, tx index, rx index, message size, timestamp
 
-We post-process this file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots `_mininet_test_outfile` and labels the plot `test`:
+We post-process this file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots latency and loss characteristics captured in log file  `_mininet_test_outfile` and labels the plot `test`:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test

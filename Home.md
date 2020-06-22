@@ -16,13 +16,12 @@ Also, source the ROS2 Crystal setup script in order to set up environment variab
 
 
 ## Mininet-WiFi
-Install Mininet-WiFi from source from its repository at https://github.com/intrig-unicamp/mininet-wifi.  For now, use mininet-WiFi V2.4.3 instead of the newer 2.5:
+Install Mininet-WiFi v2.5+ from source from its repository at https://github.com/intrig-unicamp/mininet-wifi:
 
     mkdir ~/gits
     cd ~/gits
     git clone https://github.com/intrig-unicamp/mininet-wifi
     cd mininet-wifi
-    git checkout v2.4.3
     sudo util/install.sh -Wlnfv
 
 # Install mininet_testbed

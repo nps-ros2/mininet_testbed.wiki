@@ -3,7 +3,7 @@ Your scenario model consists of your network topology and the messages that comm
 # CSV Scenario Communication Setup
 We model communication flows between robots by composing ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  The publications and subscriptions a robot uses depends on its role.  We simulate publications by defining publication frequency and publication size in a CSV file.  We also define the QoS policy to use for publishers and subscribers.  Because robots have roles, we assign specific publications and subscriptions to roles.  We then assign these roles to robots.  A given robot runs on a specific network node.
 
-## Communication properties
+## Defining Communication properties
 We define communication properties in a CSV file.  These properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
 
 * Publishers - Defines publisher subscriptions by role.  Also defines the QoS policy for publishing the subscription.  Publisher entries have this format:
@@ -25,11 +25,11 @@ History, depth, reliability, and durability define the QoS policy, see https://i
 * `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
 * `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
-## Network Properties
-We define complex networks using miniedit, which is packaged with mininet-wifi.  We could also use VDN but that requires separate setup.  For references, please see https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
+## Defining Network Properties
+Several GUI tools are available for defining complex network configurations, https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We describe working with the `miniedit` tool because it is packaged with mininet-wifi.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
 
 ### Using miniedit
-We can define complex network configurations using the miniedit GUI which is packaged with mininet-wifi.  Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
+Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
 
 * Start miniedit:
 
@@ -56,7 +56,7 @@ We can define complex network configurations using the miniedit GUI which is pac
   * Save this modified file.
 
 ### Writing CSV Rows
-For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding the following entries, which are ignored when using GUI-generated code:
+For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding entries described here.  These entries are ignored when using GUI-generated code:
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 

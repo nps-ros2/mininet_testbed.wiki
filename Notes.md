@@ -1,4 +1,4 @@
-# ROS2 Foxy and Connext 6.0.x
+# Upgrading ROS2
 As of June 2020, ROS2 Foxy Fitzroy is available.  Binary packages are available for Ubuntu Focal 20.04.  Currently, per https://index.ros.org/doc/ros2/Installation/DDS-Implementations/Install-Connext-University-Eval/, "the Connext RMW layer in ROS2 is compatible with version 5.3.x of RTI Connext DDS, but not with the most-recent version (6.0.x)."  Mininet testbed is currently set to work with Ubuntu 18.04, ROS2 Crystal, eProsima FastRTPS.
 
 Here are our upgrade options:
@@ -42,16 +42,16 @@ If you happen to have multiple ROS versions installed, be sure only one of them 
 
 # Mininet-WiFi
 ## Upgrade version
-The mininet testbed is set up to work with Mininet-WiFi v2.4.3.  It should be upgraded to v2.5.0.
+The updated mininet testbed works with Mininet-WiFi 2.5 instead of Mininet-WiFi v2.4.3.  To upgrade Mininet-Wifi:
 
-### Uninstall v2.4.3
+### Uninstall Mininet-Wifi v2.4.3
 Ref. https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
 
     sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*
 
 Also remove or rename the `~/git/mininet-wifi` repository rather than using checkout to rebuild from this; previously built content makes the rebuild break.
 
-## Install Mininet-WiFi v2.5
+### Install Mininet-WiFi v2.5
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 
 Specifically:
@@ -66,8 +66,8 @@ Test: Type `mn --version` to observe that version 2.5 is in use.
 
 Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`
 
-## Mininet-WiFi Hang
-When running with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was running Wireshark.  Attempts to close Wireshark hung.  Attempts to close the runner hung and attempts to clean up via `sudo mn -c` indicated:
+# Mininet-WiFi Hang
+When running mininet-WiFi v2.4.3 with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was running Wireshark.  Attempts to close Wireshark hung.  Attempts to close the runner hung and attempts to clean up via `sudo mn -c` indicated:
 
     *** Killing mac80211_hwsim
     rmmod: ERROR: Module mac80211_hwsim is in use

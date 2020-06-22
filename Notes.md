@@ -64,7 +64,7 @@ Specifically:
 
 Test: Type `mn --version` to observe that version 2.5 is in use.
 
-Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI_wifi`
+Test: Start Python, attempt to import module: type `python` then type `from mn_wifi.cli import CLI`.  The syntax for v2.4.3 was: `from mn_wifi.cli import CLI_wifi`.
 
 # Mininet-WiFi Hang
 When running mininet-WiFi v2.4.3 with 50 Wifi nodes, Mininet-WiFi hung, likely at R1 which was running Wireshark.  Attempts to close Wireshark hung.  Attempts to close the runner hung and attempts to clean up via `sudo mn -c` indicated:

@@ -51,12 +51,14 @@ and open a new command window.
 Set up the robot roles and the network topology for your swarm, see [[Designing your Scenario]].
 
 # Run
-Once your swarm scenario is defined, run your simulation, providing the scenario file and the output log file that will contain network flow data useful for network flow analytics by typing: `./mininet_runner.bash [-s <script setup file>] <scenario input> <log output>`.  This will use Sudo so that Mininet can configure the virtual network devices required for your scenario.  For example for the `example1.csv` scenario provided type:
+Once your swarm scenario is defined, run your simulation by typing: `./mininet_runner.bash [-s <script setup file>] <scenario input> <log output>`.  The `-s <script setup file>` option directs the mininet runner to use network settings built using a GUI network design tool.  The `<scenario input>` is the Scenario file defining the robots, the communication between them, and, unless the scenario is defined in a script setup file, the network configuration.  The `<log output>` names the log output file.  The mininet_runner tool uses Sudo so that Mininet can configure the virtual network devices required by your scenario.
+
+For example type this to run the `example1.csv` scenario and to save the output log to file `_mininet_test_outfile`:
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
-When you have collected enough log data, type `exit` or press `Ctrl-D` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
+Once you have collected enough log data, type `exit` or press `Ctrl-D` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
 
@@ -90,7 +92,9 @@ Once the mininet runner has configured the network and started the robots in the
       R1 wireshark
 
 # Analysis
-We post-process the mininet_runner log file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.  This example plots the latency and loss characteristics captured in the example log file `_mininet_test_outfile`, above, and labels the plot `test`:
+We post-process the mininet_runner log file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.
+
+This example plots the latency and loss characteristics captured in the example log file `_mininet_test_outfile`, above, and labels the plot `test`:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test

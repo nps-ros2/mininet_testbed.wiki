@@ -93,4 +93,4 @@ We post-process this file using the `plot_analytics.py` tool, specifying the out
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test
 
-Demos are available here: [[Demos]].
+Some example demos are presented here: [[Demos]].

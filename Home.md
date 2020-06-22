@@ -102,7 +102,7 @@ This example plots the latency and loss characteristics captured in the example 
 Some example demos are presented here: [[Demos]].
 
 # Limitations
-There are inherent limitations in modeling network behavior.  These limitations become dramatic when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
+There are inherent limitations in modeling network behavior.  These limitations become overwhelming when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
 
 * Modeling the whole network within operating system's networking system.
 * How the WiFi devices are simulated.

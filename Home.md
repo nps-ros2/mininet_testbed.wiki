@@ -94,3 +94,14 @@ We post-process this file using the `plot_analytics.py` tool, specifying the out
     ./plot_analytics.py _mininet_test_outfile test
 
 Some example demos are presented here: [[Demos]].
+
+# Limitations
+There are limitations in modeling network behavior.  These limitations become dramatic when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
+
+* Modeling the whole network within operating system's networking system.
+* How the WiFi devices are simulated.
+* Demands of the DDS and ad-hoc network protocols.
+* Limitations of modeling all this on one computer.
+* Undue congestion when transmit times are not randomly staggered.
+
+An approach might be to start small and increase network load, being alert to limitations of the modeled network and the network modeler.

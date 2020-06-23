@@ -14,6 +14,7 @@ To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc ne
     ./plot_analytics.py _mininet_test_outfile five_reliable -w five_reliable
 
 ## Results
+**NOTE: All results are old.  All examples need re-run.  It is expected that new performance will be better.**
 
 Latency points:
 

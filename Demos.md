@@ -1,4 +1,4 @@
-# DDS Broadcast 4
+# example1
 The `example1.csv` setup configures the system to send 500 bytes from the ground station (`R1`) to four listening robots (`R2` to `R5`) at 10 Hz.  It also shows a real-time plot graph and starts Wireshark at `R1`.  Run it:
 
     cd ~/gits/mininet_testbed

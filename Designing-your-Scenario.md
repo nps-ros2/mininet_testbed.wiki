@@ -289,7 +289,7 @@ For ad-hoc networks, we can define stations, links, radio propagation, robot mob
 
   See `plotGraph` in the examples in the mininet-wifi repository.
 
-# Examples
+# Examples (OLD, needs redone)
 ## CSV-defined communication with GUI-built ad-hoc network
 Publisher and subscriber roles are defined for ground station GS and team red_team for robots sta1, sta2, and sta3 in these lines of `scenarios/adhoc.csv`:
 

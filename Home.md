@@ -53,7 +53,7 @@ Set up the robot roles and the network topology for your swarm, see [[Designing 
 # Run
 Once your swarm scenario is defined, run your simulation by typing: `./mininet_runner.bash [-s <script setup file>] <scenario input> <log output>`.  The `-s <script setup file>` option directs the mininet runner to use network settings built using a GUI network design tool.  The `<scenario input>` is the Scenario file defining the robots, the communication between them, and, unless the scenario is defined in a script setup file, the network configuration.  The `<log output>` names the log output file.  The mininet_runner tool uses Sudo so that Mininet can configure the virtual network devices required by your scenario.
 
-For example type this to run the `example1.csv` scenario and to save the output log to file `_mininet_test_outfile`:
+For example type this to run the `example1.csv` scenario, saving the output log to file `_mininet_test_outfile`:
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile

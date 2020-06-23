@@ -1,23 +1,23 @@
 Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Then construct your scenario model by creating your communication and network components:
 
 # CSV Scenario Communication Setup
-We model communication flows between robots by defining ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publisher's role, the subscription topic name, the size and frequency of the publication of the publication, and QoS properties of the publication.  A subscription consists of the subscriber's role, the subscription topic name, and QoS properties of the subscription.
+We model communication flows between robots by defining ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publisher's role, the topic name, the size and frequency of the publication of the publication, and QoS properties of the publication.  A subscription consists of the subscriber's role, the topic name, and QoS properties of the subscription.
 
-We define communication flows in two steps to reflect the role-based organization of swarms.  First we define role-based publications and subscriptions that our Scenario will model.  Then we assign robots to these roles, where a given robot runs on a specific network node.
+We define communication flows in two steps to reflect the role-based organization of swarms.  First we define role-based publications and subscriptions for each topic that our Scenario will model.  Then we assign robots to these roles, where a given robot runs on a specific network node.
 
-These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
+These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based definitions for publication and subscription topics and the names of robots and their role:
 
-* **Publisher** - Define publisher subscriptions by role.  Also defines the QoS policy (defined below) for publishing the subscription.  Publisher entries have this format:
+* **Publisher** - Define publisher topics by role.  Also defines the QoS policy (defined below) for publishing the topic.  Publisher entries have this format:
 
-      Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+      Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
 
   This example defines a publisher role for a `red_team` robot where `odometry` messages are simulated by transmitting 10 bytes at 500 Hz using a QoS policy of `keep_last, 0, reliable, volatile`:
 
       Publisher, red_team, odometry, 10, 500, keep_last, 0, reliable, volatile
 
-* **Subscriber** - Define subscriber subscriptions by role.  Also defines the QoS policy (defined below) for the subscription.  Subscriber entries have this format:
+* **Subscriber** - Define subscriber topics by role.  Also defines the QoS policy (defined below) for the topic.  Subscriber entries have this format:
 
-      Subscriber, Role, Subscription, History, Depth, Reliability, Durability
+      Subscriber, Role, Topic, History, Depth, Reliability, Durability
 
   This example defines a subscriber role for Ground Station `GS` "robots" for receiving `odometry` data using a QoS policy of `keep_last, 0, reliable, volatile`:
 
@@ -62,6 +62,7 @@ Here are the steps for building the network topology for your Scenario using `mi
         return net
 
   * While here, you might also wish to rename nodes, change node positions, or rearrange lines to make the code more readable.
+  * You might also want to make adjustments.  See https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Section 5.6.
   * Save your modified Python script.
 
 # Examples
@@ -69,10 +70,10 @@ Here are the steps for building the network topology for your Scenario using `mi
 ### Define Scenario messages
 Here we define a Ground station (`GS`) role that publishes collected odometry information to each `red_team` robot:
 
-    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
     
-    # Subscribers, Role, Subscription, History, Depth, Reliability, Durability
+    # Subscribers, Role, Topic, History, Depth, Reliability, Durability
     Subscriber, red_team, odometry, keep_last, 0, reliable, volatile
     
     # Robot, Name, Role
@@ -292,10 +293,10 @@ For ad-hoc networks, we can define stations, links, radio propagation, robot mob
 ## CSV-defined communication with GUI-built ad-hoc network
 Publisher and subscriber roles are defined for ground station GS and team red_team for robots sta1, sta2, and sta3 in these lines of `scenarios/adhoc.csv`:
 
-    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
     
-    # Subscriber, Role, Subscription, History, Depth, Reliability, Durability
+    # Subscriber, Role, Topic, History, Depth, Reliability, Durability
     Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
     
     # Robot, Name, Role
@@ -322,10 +323,10 @@ Once enough data is collected, analysis may be performed by typing
 
 Because the ad-hoc network only has station nodes, it can be defined completely in CSV file `scenarios/adhoc.csv`:
 
-    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
     
-    # Subscriber, Role, Subscription, History, Depth, Reliability, Durability
+    # Subscriber, Role, Topic, History, Depth, Reliability, Durability
     Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
     
     # Robot, Name, Role
@@ -348,10 +349,10 @@ Because the ad-hoc network only has station nodes, it can be defined completely 
 ## Example 1
 Because `scenarios/example1` only has station nodes, it is defined completely in a CSV file.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
 
-    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
     
-    # Subscribers, Role, Subscription, History, Depth, Reliability, Durability
+    # Subscribers, Role, Topic, History, Depth, Reliability, Durability
     Subscriber, red_team, odometry, keep_last, 0, reliable, volatile
     
     # Robot, Name, Role

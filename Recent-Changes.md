@@ -1,0 +1,2 @@
+* The environment is updated to use mininet-wifi 2.5 instead of the older mininet-wifi.  Code is modified to account for a Python interface change.
+* The preferred method for creating scenarios is to create the CSV file for communication and to create the Python file for the network setup.  It appears that reported latency is significantly improved.  All demo results need reworked.  Please see [[Designing your Scenario]] for instructions on this new workflow.

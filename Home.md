@@ -67,11 +67,11 @@ The mininet runner logs information that flows between robots.  In the example r
 
 * Transmit:
 
-      from, to, subscription, tx index, timestamp
+      from, to, topic, tx index, timestamp
 
 * Receive:
 
-      from, to, subscription, tx index, rx index, message size, timestamp
+      from, to, topic, tx index, rx index, message size, timestamp
 
 ## Message structure
 To manage logging for analysis, transmitted data includes the publisher name and the transmit index.  As a result, the actual payload size is the requested size plus the length of the publisher name plus four bytes for the transmit index.  Here is the `TestbedMessage.msg` file that defines the message content that is transferred from publishers to subscribers:

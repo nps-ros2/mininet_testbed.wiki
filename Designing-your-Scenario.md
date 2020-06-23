@@ -240,7 +240,7 @@ Edit the file to make it compatible with the mininet runner.  Here, we additiona
 Run the example1 scenario using the mininet runner, specifying the `example1.csv` scenario message configuration file, the `example1.py` network topology setup script, and the log output file:
 
     cd ~/gits/mininet_testbed
-    ./mininet_runner.bash scenarios/example1.csv scenarios/example1.py _mininet_test_outfile
+    ./mininet_runner.bash scenarios/example1.py scenarios/example1.csv _mininet_test_outfile
 
 ### Plot results:
 Plot the results of the example1 scenario simulation:

@@ -169,7 +169,7 @@ Here is the saved file:
         setLogLevel( 'info' )
         myNetwork()
     
-Edit the file to make it compatible with the mininet runner.  Here, we additionally rename station names to robot names, change coordinates of stations, change the plot size, and organize the code to be more readable:
+Edit the file to make it compatible with the mininet runner.  Here, we additionally rename station names to robot names, change coordinates of stations, change the plot size, organize the code to be more readable, and remove redundancy:
 
     #!/usr/bin/python
     

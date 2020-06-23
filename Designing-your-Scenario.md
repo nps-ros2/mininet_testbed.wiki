@@ -5,10 +5,7 @@ We model communication flows between robots by defining ROS2 messages that flow 
 
 We define communication flows in two steps to reflect the role-based organization of swarms.  First we define role-based publications and subscriptions that our Scenario will model.  Then we assign robots to these roles, where a given robot runs on a specific network node.
 
-These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files.
-
-## Defining Communication properties
-We define publisher, subscriber, and robot properties in a CSV file, where properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
+These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
 
 * **Publisher** - Define publisher subscriptions by role.  Also defines the QoS policy (defined below) for publishing the subscription.  Publisher entries have this format:
 
@@ -42,36 +39,218 @@ The QoS policy consists of settings for History, Depth, Reliability, and Durabil
 * `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
 * `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
-## Defining Network Properties
-Several GUI tools are available for defining complex network configurations, https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We describe working with the `miniedit` tool because it is packaged with mininet-wifi.  We can also define simpler ad-hoc networks directly in the CSV configuration file as described later.
+# Network Property setup
+Several GUI tools are available for defining complex network configurations, https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We describe working with the `miniedit` tool because it is packaged with mininet-wifi.
 
-### Using miniedit
-Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
+Here are the steps for building the network topology for your Scenario using `miniedit`:
 
-* Start miniedit:
+* Start the `miniedit` GUI network editor:
 
       ~/gits/mininet-wifi/examples/miniedit.py
 
-* Build the adhoc example:
-  * Click the station (laptop) icon
-  * Click three places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
-  * Click the link (line) icon
-  * For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
-  * Click the selection (arrow) icon
-  * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
-  * Save the network as a Python script by selecting the File menu and selecting Export level 2 script.
+* Build your scenario's network configuration using the GUI.
+* Save the network configuration as a Python script by opening the `File` menu and selecting `Export level 2 script`.
 * Make the saved script compatible with the mininet_runner tool:
-  * Using an editor, comment out the lines near the bottom which start the command line interpreter and then stop the network (older mininet-wifi 2.4.3 used `CLI_wifi(net)`):
+  * Open the script with an editor.
+  * Comment out the lines at the bottom of function `myNetwork` which start the command line interpreter and then stop the network:
 
         # CLI(net)
         # net.stop()
 
-    and add this line in its place:
+    and add this line in its place to return the network object that gets created:
 
         return net
 
-  * Save this modified file.
+  * While here, you might also wish to rename nodes, change node positions, or rearrange lines to make the code more readable.
+  * Save your modified Python script.
 
+# Examples
+## Example1
+### Define Scenario messages
+Here we define a Ground station (`GS`) role that publishes collected odometry information to each `red_team` robot:
+
+    # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
+    Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
+    
+    # Subscribers, Role, Subscription, History, Depth, Reliability, Durability
+    Subscriber, red_team, odometry, keep_last, 0, reliable, volatile
+    
+    # Robot, Name, Role
+    Robot, R1, GS
+    Robot, R2, red_team
+    Robot, R3, red_team
+    Robot, R4, red_team
+    Robot, R5, red_team
+
+### Define the Scenario network topology
+Using `miniedit`, create a central station with four stations around it and define ad-hoc links between each:
+
+* Click the station (laptop) icon
+* Click the five places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
+* Click the link (line) icon
+* For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
+* Click the selection (arrow) icon
+* Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
+* Save the network as a Python script by selecting the File menu and selecting `Export level 2 script`.
+
+The view might look as follows:
+
+[[screenshots/miniedit_example1.png]]
+
+Here is the saved file:
+
+    #!/usr/bin/python
+    
+    from mininet.log import setLogLevel, info
+    from mn_wifi.net import Mininet_wifi
+    from mn_wifi.node import Station, OVSKernelAP
+    from mn_wifi.cli import CLI
+    from mn_wifi.link import wmediumd, adhoc
+    from mn_wifi.wmediumdConnector import interference
+    from subprocess import call
+    
+    
+    def myNetwork():
+    
+        net = Mininet_wifi(topo=None,
+                           build=False,
+                           link=wmediumd,
+                           wmediumd_mode=interference,
+                           ipBase='10.0.0.0/8')
+    
+        info( '*** Adding controller\n' )
+        info( '*** Add switches/APs\n')
+    
+        info( '*** Add hosts/stations\n')
+        sta3 = net.addStation('sta3', ip='10.0.0.3',
+                               position='376.0,104.0,0')
+        sta5 = net.addStation('sta5', ip='10.0.0.5',
+                               position='384.0,373.0,0')
+        sta4 = net.addStation('sta4', ip='10.0.0.4',
+                               position='204.0,235.0,0')
+        sta1 = net.addStation('sta1', ip='10.0.0.1',
+                               position='379.0,239.0,0')
+        sta2 = net.addStation('sta2', ip='10.0.0.2',
+                               position='534.0,235.0,0')
+    
+        info("*** Configuring Propagation Model\n")
+        net.setPropagationModel(model="logDistance", exp=3)
+    
+        info("*** Configuring wifi nodes\n")
+        net.configureWifiNodes()
+    
+        info( '*** Add links\n')
+        net.addLink(sta1, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta1-wlan0')
+        net.addLink(sta2, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta2-wlan0')
+        net.addLink(sta1, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta1-wlan0')
+        net.addLink(sta3, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta3-wlan0')
+        net.addLink(sta1, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta1-wlan0')
+        net.addLink(sta4, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta4-wlan0')
+        net.addLink(sta1, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta1-wlan0')
+        net.addLink(sta5, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='sta5-wlan0')
+    
+        net.plotGraph(max_x=1000, max_y=1000)
+    
+        info( '*** Starting network\n')
+        net.build()
+        info( '*** Starting controllers\n')
+        for controller in net.controllers:
+            controller.start()
+    
+        info( '*** Starting switches/APs\n')
+    
+        info( '*** Post configure nodes\n')
+    
+        CLI(net)
+        net.stop()
+    
+    
+    if __name__ == '__main__':
+        setLogLevel( 'info' )
+        myNetwork()
+    
+Edit the file to make it compatible with the mininet runner.  Here, we additionally rename station names to robot names, change coordinates of stations, change the plot size, and organize the code to be more readable:
+
+    #!/usr/bin/python
+    
+    from mininet.log import setLogLevel, info
+    from mn_wifi.net import Mininet_wifi
+    from mn_wifi.node import Station, OVSKernelAP
+    from mn_wifi.cli import CLI
+    from mn_wifi.link import wmediumd, adhoc
+    from mn_wifi.wmediumdConnector import interference
+    from subprocess import call
+    
+    
+    def myNetwork():
+    
+        net = Mininet_wifi(topo=None,
+                           build=False,
+                           link=wmediumd,
+                           wmediumd_mode=interference,
+                           ipBase='10.0.0.0/8')
+    
+        info( '*** Adding controller\n' )
+        info( '*** Add switches/APs\n')
+    
+        info( '*** Add hosts/stations\n')
+        R1 = net.addStation('R1', ip='10.0.0.1', position='0.0,0.0,0')
+        R2 = net.addStation('R2', ip='10.0.0.2', position='1.0,0.0,0')
+        R3 = net.addStation('R3', ip='10.0.0.3', position='0.0,1.0,0')
+        R4 = net.addStation('R4', ip='10.0.0.4', position='-1.0,0.0,0')
+        R5 = net.addStation('R5', ip='10.0.0.5', position='0.0,-1.0,0')
+    
+        info("*** Configuring Propagation Model\n")
+        net.setPropagationModel(model="logDistance", exp=3)
+    
+        info("*** Configuring wifi nodes\n")
+        net.configureWifiNodes()
+    
+        info( '*** Add links\n')
+        net.addLink(R1, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='R1-wlan0')
+        net.addLink(R2, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='R2-wlan0')
+        net.addLink(R3, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='R3-wlan0')
+        net.addLink(R4, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='R4-wlan0')
+        net.addLink(R5, cls=adhoc, ssid='new-ssid', mode='g', channel=1, intf='R5-wlan0')
+    
+        net.plotGraph(min_x=-2, min_y=-2, max_x=2, max_y=2)
+    
+        info( '*** Starting network\n')
+        net.build()
+        info( '*** Starting controllers\n')
+        for controller in net.controllers:
+            controller.start()
+    
+        info( '*** Starting switches/APs\n')
+    
+        info( '*** Post configure nodes\n')
+    
+    #    CLI(net)
+    #    net.stop()
+    
+        return net
+    
+    
+    if __name__ == '__main__':
+        setLogLevel( 'info' )
+        myNetwork()
+    
+### Run the scenario:
+Run the example1 scenario using the mininet runner, specifying the `example1.csv` scenario message configuration file, the `example1.py` network topology setup script, and the log output file:
+
+    cd ~/gits/mininet_testbed
+    ./mininet_runner.bash scenarios/example1.csv scenarios/example1.py _mininet_test_outfile
+
+### Plot results:
+Plot the results of the example1 scenario simulation:
+
+    cd ~/gits/mininet_testbed
+    ./plot_analytics.py _mininet_test_outfile five_reliable -w five_reliable
+
+The example1 scenario is described further in [[Demos]].
+
+# OLD
+**Content below is old.**
 ### Using CSV Scenario entries
 **In the future this option may be removed because everything here can be done with `miniedit` and having this option adds complexity.**
 
@@ -199,3 +378,16 @@ Because `scenarios/example1` only has station nodes, it is defined completely in
     Propagation Model, model=logDistance, exp=4
     Plot Graph, min_x=-2, min_y=-2, max_x=2, max_y=2
     
+
+zzzzzzzzzzzz
+Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
+
+zzzzzzzzzz
+* Build the adhoc example:
+  * Click the station (laptop) icon
+  * Click three places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
+  * Click the link (line) icon
+  * For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
+  * Click the selection (arrow) icon
+  * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
+  * Save the network as a Python script by selecting the File menu and selecting `Export level 2 script`.

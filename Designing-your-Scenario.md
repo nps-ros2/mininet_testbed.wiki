@@ -1,10 +1,14 @@
 Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Then construct your scenario model by creating your communication and network components:
 
 # CSV Scenario Communication Setup
-We model communication flows between robots by composing ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  The publications and subscriptions a robot uses depends on its role.  We simulate publications by defining publication frequency and publication size in a CSV file.  We also define the QoS policy to use for publishers and subscribers.  Because robots have roles, we assign specific publications and subscriptions to roles.  We then assign these roles to robots.  A given robot runs on a specific network node.
+We model communication flows between robots by defining ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publisher's role, the subscription topic name, the size and frequency of the publication of the publication, and QoS properties of the publication.  A subscription consists of the subscriber's role, the subscription topic name, and QoS properties of the subscription.
+
+We define communication flows in two steps to reflect the role-based organization of swarms.  First we define role-based publications and subscriptions that our Scenario will model.  Then we assign robots to these roles, where a given robot runs on a specific network node.
+
+These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files.
 
 ## Defining Communication properties
-We define communication properties in a CSV file.  These properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
+We define publisher, subscriber, and robot properties in a CSV file, where properties consist of role-based publication definitions, role-based subscription definitions, and the names of robots and their role:
 
 * **Publisher** - Define publisher subscriptions by role.  Also defines the QoS policy (defined below) for publishing the subscription.  Publisher entries have this format:
 
@@ -68,8 +72,10 @@ Here we show an example of using miniedit to define the ad-hoc network that is s
 
   * Save this modified file.
 
-### Writing CSV Rows
-For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding entries described here.  These entries are ignored when using GUI-generated code:
+### Using CSV Scenario entries
+**In the future this option may be removed because everything here can be done with `miniedit` and having this option adds complexity.**
+
+For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding CSV entries as described here.  These entries are ignored when using GUI-generated code:
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
@@ -133,7 +139,9 @@ Once enough data is collected, analysis may be performed by typing
     ./plot_analytics.py adhoc_output_log adhoc_example
 
 ## CSV-defined communication and ad-hoc network
-Because the ad-hoc network only has station nodes, it is defined completely in CSV file `scenarios/adhoc.csv`:
+**In the future this option may be removed because everything here can be done with `miniedit` and having this option adds complexity.**
+
+Because the ad-hoc network only has station nodes, it can be defined completely in CSV file `scenarios/adhoc.csv`:
 
     # Publisher, Role, Subscription, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile

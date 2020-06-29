@@ -183,12 +183,24 @@ Also this graph opens showing the locations of the robots:
 
 Also Wireshark opens within the Robot R1 network namespace.  To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow to and from `R1`.  Here is an example capture of network traffic flowing at robot R1, showing RTPS traffic starting up 33 seconds after packet capture for R1-wlan0 was started:
 
-[[plots/wireshark_snapshot.png]]
+[[screenshots/wireshark_snapshot.png]]
 
 # Plot results:
-Plot the results of the example scenario simulation:
+Plot the results of the example scenario simulation, naming them `five_reliable` and saving them with prefix `five_reliable`:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile five_reliable -w five_reliable
 
-This example scenario is described further in [[Demos]] as "example1".
+Here are the plots:
+
+Latency points:
+
+[[plots/five_reliable_latency_points.png]]
+
+Throughput:
+
+[[plots/five_reliable_throughput.png]]
+
+Latency:
+
+[[plots/five_reliable_latency.png]]

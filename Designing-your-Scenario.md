@@ -67,7 +67,7 @@ Here are the steps for building the network topology for your Scenario using `mi
 
 # Examples
 ## Example1
-In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing collective odometry information to the red team robots at 100 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
+In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing collective odometry information to the red team robots at 10 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
 ### Define Scenario messages
 Define publication and subscription parameters for the `odometry` topic and assign them to roles `GS` and `red_team`.  Then assign these roles to specific robots in our swarm.  When the simulation starts, communication will flow between these robots as allowed by their network configuration:
 

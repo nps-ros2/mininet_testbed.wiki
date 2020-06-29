@@ -1,11 +1,11 @@
-Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Then construct your scenario model by creating your communication and network components:
+Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Construct your scenario model by creating your communication and network components.
 
 # CSV Scenario Communication Setup
-We model communication flows between robots by defining ROS2 messages that flow between network nodes using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publisher's role, the topic name, the size and frequency of the publication of the publication, and QoS properties of the publication.  A subscription consists of the subscriber's role, the topic name, and QoS properties of the subscription.
+Model communication flows between robots by defining ROS2 messages that flow between network nodes.  ROS2 communicates between robots using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publication topic name, the size and frequency of the publication, and QoS properties set for the publication.  A subscription consists of the topic name and QoS properties set for the subscription.
 
-We define communication flows in two steps to reflect the role-based organization of swarms.  First we define role-based publications and subscriptions for each topic that our Scenario will model.  Then we assign robots to these roles, where a given robot runs on a specific network node.
+Robot swarms are role-based.  First we define publication and subscription topics and assign them to roles.  Then we define robots by name and assign roles to them.
 
-These publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based definitions for publication and subscription topics and the names of robots and their role:
+The publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based definitions for publication and subscription topics and the names of robots and their role:
 
 * **Publisher** - Define publisher topics by role.  Also defines the QoS policy (defined below) for publishing the topic.  Publisher entries have this format:
 
@@ -44,31 +44,32 @@ Several GUI tools are available for defining complex network configurations, htt
 
 Here are the steps for building the network topology for your Scenario using `miniedit`:
 
-* Start the `miniedit` GUI network editor:
+1. Start the `miniedit` GUI network editor:
 
-      ~/gits/mininet-wifi/examples/miniedit.py
+        ~/gits/mininet-wifi/examples/miniedit.py
 
-* Build your scenario's network configuration using the GUI.
-* Save the network configuration as a Python script by opening the `File` menu and selecting `Export level 2 script`.
-* Make the saved script compatible with the mininet_runner tool:
-  * Open the script with an editor.
-  * Comment out the lines at the bottom of function `myNetwork` which start the command line interpreter and then stop the network:
+1. Build your scenario's network configuration using the `miniedit` GUI.
+1. Save the network configuration as a Python script by opening the `File` menu and selecting `Export level 2 script`.
+1. Edit the saved Python script to make it compatible with the mininet_runner tool:
+   * Open the script with an editor.
+   * Comment out the lines at the bottom of function `myNetwork` which start the command line interpreter and then stop the network:
 
-        # CLI(net)
-        # net.stop()
+         # CLI(net)
+         # net.stop()
 
-    and add this line in its place to return the network object that gets created:
+     and add this line in its place to return the network object that gets created:
 
-        return net
+         return net
 
-  * While here, you might also wish to rename nodes, change node positions, or rearrange lines to make the code more readable.
-  * You might also want to make adjustments.  See https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Section 5.6.
-  * Save your modified Python script.
+   * While here, you might also wish to rename nodes, change node positions, or rearrange lines to make the code more readable.
+   * You might also want to make adjustments.  See https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Section 5.6.
+   * Save your modified Python script.
 
 # Examples
 ## Example1
+In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing odometry information to the red team robots at 500 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
 ### Define Scenario messages
-Here we define a Ground station (`GS`) role that publishes collected odometry information to each `red_team` robot:
+Define publication and subscription parameters for the `odometry` topic and assign them to roles `GS` and `red_team`.  Then assign these roles to specific robots in our swarm.  When the simulation starts, communication will flow between these robots as allowed by their network configuration:
 
     # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
@@ -83,8 +84,8 @@ Here we define a Ground station (`GS`) role that publishes collected odometry in
     Robot, R4, red_team
     Robot, R5, red_team
 
-### Define the Scenario network topology
-Using `miniedit`, create a central station with four stations around it and define ad-hoc links between each:
+### Define the Scenario network configuration
+Define an ad-hoc network of five stations.  Using `miniedit`, create a central station with four stations around it and define ad-hoc links between each:
 
 * Click the station (laptop) icon
 * Click the five places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
@@ -170,7 +171,7 @@ Here is the saved file:
         setLogLevel( 'info' )
         myNetwork()
     
-Edit the file to make it compatible with the mininet runner.  Here, we additionally rename station names to robot names, change coordinates of stations, change the plot size, organize the code to be more readable, and remove redundancy:
+Now edit this file to make it compatible with the mininet runner.  Here, we additionally rename station names to robot names, change coordinates of stations, change the plot size, organize the code to be more readable, and remove some redundant `addLink` lines:
 
     #!/usr/bin/python
     

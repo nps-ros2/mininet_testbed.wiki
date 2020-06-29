@@ -41,7 +41,7 @@ Build mininet_testbed:
     cd ~/gits/mininet_testbed/testbed_ws
     colcon build
 
-Add to `.bashrc`:
+Add this line to your `.bashrc` file to make this project visible:
 
     source ~/gits/mininet_testbed/testbed_ws/install/local_setup.bash
 
@@ -51,18 +51,18 @@ and open a new command window.
 Set up the robot roles and the network topology for your swarm, see [[Designing your Scenario]].
 
 # Run
-Once your swarm scenario is defined, run your simulation by typing: `./mininet_runner.bash [-s <script setup file>] <scenario input> <log output>`.  The `-s <script setup file>` option directs the mininet runner to use network settings built using a GUI network design tool.  The `<scenario input>` is the Scenario file defining the robots, the communication between them, and, unless the scenario is defined in a script setup file, the network configuration.  The `<log output>` names the log output file.  The mininet_runner tool uses Sudo so that Mininet can configure the virtual network devices required by your scenario.
+Once you have defined your swarm scenario, run your simulation by typing: `./mininet_runner.bash <Python network setup file> <CSV communication setup file> <Log output file>`.  The `<Python network setup file>` configures the scenario's network.  The `<CSV communication setup file>` configures the scenario's communication.  The `<log output file>` names the log output file.  The mininet_runner tool uses Sudo so that Mininet can configure the virtual network devices required by your scenario.
 
 For example type this to run the `example1.csv` scenario, saving the output log to file `_mininet_test_outfile`:
 
     cd ~/gits/mininet_testbed
-    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.py ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
 Once you have collected enough log data, type `exit` or press `Ctrl-D` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 
     sudo mn -c
 
-## Packet log
+## The packet log
 The mininet runner logs information that flows between robots.  In the example run above we generated data in output log file `_mininet_test_outfile`.  This log file contains CSV entries for each message transmitted and each message received.  Here are the transmit and receive fields that get written to the log:
 
 * Transmit:
@@ -73,7 +73,7 @@ The mininet runner logs information that flows between robots.  In the example r
 
       from, to, topic, tx index, rx index, message size, timestamp
 
-## Message structure
+## The message structure
 To manage logging for analysis, transmitted data includes the publisher name and the transmit index.  As a result, the actual payload size is the requested size plus the length of the publisher name plus four bytes for the transmit index.  Here is the `TestbedMessage.msg` file that defines the message content that is transferred from publishers to subscribers:
 
     string publisher_name
@@ -92,14 +92,14 @@ Once the mininet runner has configured the network and started the robots in the
       R1 wireshark
 
 # Analysis
-We post-process the mininet_runner log file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and optional parameters to specify maximum latency `-m`, bar period `-b`, and to optionally save plot files, `-w`.  Type `-h` for help.
+Post-process the mininet_runner log file using the `plot_analytics.py` tool, specifying the output log filename, the plot name, and any optional parameters.  Use `-m <max latency>` to bound the maximum latency, in ms, to plot, default 20 ms.  Use `-b <bar period>` to set the time period for the bar plots, default 5 seconds.  Use `-w <plot filename prefix>` to write plots to filenames using the given prefix, default is to plot directly to the screen.
 
-This example plots the latency and loss characteristics captured in the example log file `_mininet_test_outfile`, above, and labels the plot `test`:
+For example to plot the latency and loss characteristics captured in the example log file `_mininet_test_outfile`, above, labeling the plot `test`, type:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test
 
-Some example demos are presented here: [[Demos]].
+Example demos are available here: [[Demos]].
 
 # Limitations
 There are inherent limitations in modeling network behavior.  These limitations become overwhelming when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:

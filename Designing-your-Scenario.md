@@ -251,12 +251,10 @@ Plot the results of the example1 scenario simulation:
 
 The example1 scenario is described further in [[Demos]].
 
-# OLD
-**Content below is old.**
-### Using CSV Scenario entries
-**In the future this option may be removed because everything here can be done with `miniedit` and having this option adds complexity.**
+# Alternate workflow (Deprecated)
+An alternate workflow is to not provide a network property setup file but to instead put these settings directly into the CSV file (Type `none` for the Python filename).  This approach only supports ad-hoc network configurations.  this workflow is depracated and may be removed.
 
-For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding CSV entries as described here.  These entries are ignored when using GUI-generated code:
+For ad-hoc networks, we can define stations, links, radio propagation, robot mobility and some other properties directly within the CSV file instead of using miniedit by adding CSV entries.  These entries are ignored when using GUI-generated code:
 
 * Stations - Station definitions for each robot such as location for fixed-location stations:
 
@@ -289,107 +287,3 @@ For ad-hoc networks, we can define stations, links, radio propagation, robot mob
       Plot Graph, param=value, ...
 
   See `plotGraph` in the examples in the mininet-wifi repository.
-
-# Examples (OLD, needs redone)
-## CSV-defined communication with GUI-built ad-hoc network
-Publisher and subscriber roles are defined for ground station GS and team red_team for robots sta1, sta2, and sta3 in these lines of `scenarios/adhoc.csv`:
-
-    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
-    Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
-    
-    # Subscriber, Role, Topic, History, Depth, Reliability, Durability
-    Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
-    
-    # Robot, Name, Role
-    Robot, sta1, GS
-    Robot, sta2, red_team
-    Robot, sta3, red_team
-
-File `scenarios/adhoc.py` was created as shown above, with station coordinates modified so the stations are in range.
-
-This is then run by typing the following:
-
-    cd ~/gits/mininet_testbed
-    ./mininet_runner.bash -s scenarios/adhoc.py scenarios/adhoc.csv adhoc_output_log
-
-where the `-s` option instructs `mininet_runner.py` to only use publisher, subscriber, and robot definitions and to take network setup instructions from the Python setup script.
-
-Once enough data is collected, analysis may be performed by typing
-
-    cd ~/gits/mininet_testbed
-    ./plot_analytics.py adhoc_output_log adhoc_example
-
-## CSV-defined communication and ad-hoc network
-**In the future this option may be removed because everything here can be done with `miniedit` and having this option adds complexity.**
-
-Because the ad-hoc network only has station nodes, it can be defined completely in CSV file `scenarios/adhoc.csv`:
-
-    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
-    Publisher, red_team, odometry, 10, 500, keep_last, 0, best_effort, volatile
-    
-    # Subscriber, Role, Topic, History, Depth, Reliability, Durability
-    Subscriber, GS, odometry, keep_last, 0, best_effort, volatile
-    
-    # Robot, Name, Role
-    Robot, sta1, GS
-    Robot, sta2, red_team
-    Robot, sta3, red_team
-    
-    # Station, Name, param=value, ...
-    Station, sta1, position=10;10;0, range=100
-    Station, sta2, position=50;10;0, range=100
-    Station, sta3, position=90;10;0, range=100
-    
-    # Link, Name, param=value, ...
-    Link, sta1, cls=adhoc, intf=sta1-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    Link, sta2, cls=adhoc, intf=sta2-wlan0, ssid=adhocNet, mode=g, channel=5
-    Link, sta3, cls=adhoc, intf=sta3-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    
-    Propagation Model, model=logDistance, exp=4
-
-## Example 1
-Because `scenarios/example1` only has station nodes, it is defined completely in a CSV file.  It defines one ground station that publishes odometry data and four red team robots that subscribe to odometry data:
-
-    # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
-    Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
-    
-    # Subscribers, Role, Topic, History, Depth, Reliability, Durability
-    Subscriber, red_team, odometry, keep_last, 0, reliable, volatile
-    
-    # Robot, Name, Role
-    Robot, R1, GS
-    Robot, R2, red_team
-    Robot, R3, red_team
-    Robot, R4, red_team
-    Robot, R5, red_team
-    
-    # Station, Name, param=value, ...
-    Station, R1, range=100, position=0;0;0
-    Station, R2, range=100, position=1;0;0
-    Station, R3, range=100, position=0;1;0
-    Station, R4, range=100, position=-1;0;0
-    Station, R5, range=100, position=0;-1;0
-    
-    # Link, Name, param=value, ...
-    Link, R1, cls=adhoc, intf=R1-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    Link, R2, cls=adhoc, intf=R2-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    Link, R3, cls=adhoc, intf=R3-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    Link, R4, cls=adhoc, intf=R4-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    Link, R5, cls=adhoc, intf=R5-wlan0, ssid=adhocNet, mode=g, channel=5, ht_cap=HT40+
-    
-    Propagation Model, model=logDistance, exp=4
-    Plot Graph, min_x=-2, min_y=-2, max_x=2, max_y=2
-    
-
-zzzzzzzzzzzz
-Here we show an example of using miniedit to define the ad-hoc network that is similar to the example at `~/gits/mininet-wifi/examples/adhoc.py`:
-
-zzzzzzzzzz
-* Build the adhoc example:
-  * Click the station (laptop) icon
-  * Click three places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
-  * Click the link (line) icon
-  * For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
-  * Click the selection (arrow) icon
-  * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
-  * Save the network as a Python script by selecting the File menu and selecting `Export level 2 script`.

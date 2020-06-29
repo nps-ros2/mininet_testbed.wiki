@@ -175,6 +175,16 @@ Run the example scenario using the mininet runner, specifying the `example1.py` 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash scenarios/example1.py scenarios/example1.csv _mininet_test_outfile
 
+When the mininet_runner begins, it displays the contents of the CSV file, actions taken in setting up the network topology, and the commands used for starting the ROS2 robots in their respective network namespaces.
+
+Also this graph opens showing the locations of the robots:
+
+[[plots/five_geometry.png]]
+
+Also Wireshark opens within the Robot R1 network namespace.  To observe flows, capture from the `R1-wlan0` interface.  In time, the ad-hoc network should connect and you should see the data packets that flow to and from `R1`.  Here is an example capture of network traffic flowing at robot R1, showing RTPS traffic starting up 33 seconds after packet capture for R1-wlan0 was started:
+
+[[plots/wireshark_snapshot.png]]
+
 # Plot results:
 Plot the results of the example scenario simulation:
 

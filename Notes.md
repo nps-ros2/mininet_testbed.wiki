@@ -40,7 +40,7 @@ Set up your environment to access ROS2 by adding this to the bottom of your `.ba
 
 If you happen to have multiple ROS versions installed, be sure only one of them is sourced in your `.bashrc` file.
 
-# Mininet-WiFi
+# Upgrading Mininet-WiFi
 ## Upgrade version
 The updated mininet testbed works with Mininet-WiFi 2.5 instead of Mininet-WiFi v2.4.3.  To upgrade Mininet-Wifi:
 
@@ -73,3 +73,7 @@ When running mininet-WiFi v2.4.3 with 50 Wifi nodes, Mininet-WiFi hung, likely a
     rmmod: ERROR: Module mac80211_hwsim is in use
 
 Attempts to re-start a new runner hung.  System shutdown failed on each wlan0: `No active IBSS STAs - trying to scan for other IBSS networks with same SSID (merge)` and `A stop job is running for WPA supplicant`.  Restart cleared the broken state.
+
+# Recent Changes to `mininet_testbed`
+* The environment is updated to use mininet-wifi 2.5 instead of the older mininet-wifi.  Code is modified to account for a Python interface change.
+* The preferred method for creating scenarios is to create the CSV file for communication and to create the Python file for the network setup.  It appears that reported latency is significantly improved.  All demo results need reworked.  Please see [[Designing your Scenario]] for instructions on this new workflow.

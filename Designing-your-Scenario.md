@@ -65,11 +65,10 @@ Here are the steps for building the network topology for your Scenario using `mi
    * You might also want to make adjustments.  See https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Section 5.6.
    * Save your modified Python script.
 
-# Examples
-## Example1
+# Example swarm
 In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing collective odometry information to the red team robots at 10 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
-### Define Scenario messages
-Define publication and subscription parameters for the `odometry` topic and assign them to roles `GS` and `red_team`.  Then assign these roles to specific robots in our swarm.  When the simulation starts, communication will flow between these robots as allowed by their network configuration:
+## Define Scenario messages
+Define publication and subscription parameters for the `odometry` topic and assign them to roles `GS` and `red_team`.  Then assign these roles to specific robots in our swarm.  When the simulation starts, communication will flow between these robots as allowed by their network configuration.  Here is the CSV communication setup file for this example, named `example1.csv`:
 
     # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
@@ -84,8 +83,8 @@ Define publication and subscription parameters for the `odometry` topic and assi
     Robot, R4, red_team
     Robot, R5, red_team
 
-### Define the Scenario network configuration
-Define an ad-hoc network of five stations.  Using `miniedit`, create a central station with four stations around it and define ad-hoc links between each:
+## Define the Scenario network configuration
+Define an ad-hoc network of five stations to support network traffic for the five robots needed in this example.  Using `miniedit`, create a central station with four stations around it and define ad-hoc links between each:
 
 * Click the station (laptop) icon
 * Click the five places to drop three stations.  You may need to adjust their positions later so they are in range of each other.
@@ -93,7 +92,7 @@ Define an ad-hoc network of five stations.  Using `miniedit`, create a central s
 * For each station, click down on one station, drag the cursor, and release the click on another station to connect stations with a link.
 * Click the selection (arrow) icon
 * Right click each link to define the connection type as ad-hoc and to set the source and destination properties for wlan0.
-* Save the network as a Python script by selecting the File menu and selecting `Export level 2 script`.
+* Save the network as a Python script by selecting the File menu and selecting `Export level 2 script`.  For filename, type `demo1` to save it as `demo1.py`.
 
 The view might look as follows:
 
@@ -237,19 +236,19 @@ Now edit this file to make it compatible with the mininet runner.  Here, we addi
         setLogLevel( 'info' )
         myNetwork()
     
-### Run the scenario:
-Run the example1 scenario using the mininet runner, specifying the `example1.csv` scenario message configuration file, the `example1.py` network topology setup script, and the log output file:
+## Run the scenario:
+Run the example scenario using the mininet runner, specifying the `example1.py` Python network setup file, the `example1.csv` CSV communication setup file, and `_mininet_test_outfile` for the name of the new log output file:
 
     cd ~/gits/mininet_testbed
     ./mininet_runner.bash scenarios/example1.py scenarios/example1.csv _mininet_test_outfile
 
-### Plot results:
-Plot the results of the example1 scenario simulation:
+## Plot results:
+Plot the results of the example scenario simulation:
 
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile five_reliable -w five_reliable
 
-The example1 scenario is described further in [[Demos]].
+This example scenario is described further in [[Demos]] as "example1".
 
 # Alternate workflow (Deprecated)
 An alternate workflow is to not provide a network property setup file but to instead put these settings directly into the CSV file (Type `none` for the Python filename).  This approach only supports ad-hoc network configurations.  this workflow is depracated and may be removed.

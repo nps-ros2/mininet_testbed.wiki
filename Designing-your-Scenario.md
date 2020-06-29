@@ -104,3 +104,5 @@ For ad-hoc networks, we can define stations, links, radio propagation, robot mob
       Plot Graph, param=value, ...
 
   See `plotGraph` in the examples in the mininet-wifi repository.
+
+File `scenarios/example10_deprecated.csv` is provided as an example for working with this syntax.

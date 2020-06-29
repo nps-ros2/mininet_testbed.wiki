@@ -101,6 +101,11 @@ For example to plot the latency and loss characteristics captured in the example
 
 Example demos are available here: [[Demos]].
 
+# Diagnostics
+* Use Wireshark to observe network traffic.  This will show if or when traffic starts at a node.
+* Check for log messages from individual robots in file `_log_<robot name>`.  For example if ROS2 environment variables are not set, it will read: `bash: ros2: command not found`.
+* Check the contents of your log output file to see what messages are being sent or received.  Or just run `plot_analytics.py` to inspect the plots.
+
 # Limitations
 There are inherent limitations in modeling network behavior.  These limitations become overwhelming when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
 

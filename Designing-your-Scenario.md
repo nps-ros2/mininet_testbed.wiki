@@ -11,7 +11,7 @@ The publisher, subscriber, and robot properties are defined using comma-separate
 
       Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
 
-  This example defines a publisher role for a `red_team` robot where `odometry` messages are simulated by transmitting 10 bytes at 500 Hz using a QoS policy of `keep_last, 0, reliable, volatile`:
+  This example defines a publisher role for a `red_team` robot where `odometry` messages are simulated by transmitting at 10 Hz 500 bytes of collective odometry information using a QoS policy of `keep_last, 0, reliable, volatile`:
 
       Publisher, red_team, odometry, 10, 500, keep_last, 0, reliable, volatile
 
@@ -67,7 +67,7 @@ Here are the steps for building the network topology for your Scenario using `mi
 
 # Examples
 ## Example1
-In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing odometry information to the red team robots at 500 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
+In this example we define a swarm consisting of a ground station (`GS`) robot `R1` and four `red_team` robots `R2` through `R5`.  The ground station is publishing collective odometry information to the red team robots at 100 Hz.  The publisher and the subscriber for the `odometry` topic both use the same QoS policy.
 ### Define Scenario messages
 Define publication and subscription parameters for the `odometry` topic and assign them to roles `GS` and `red_team`.  Then assign these roles to specific robots in our swarm.  When the simulation starts, communication will flow between these robots as allowed by their network configuration:
 

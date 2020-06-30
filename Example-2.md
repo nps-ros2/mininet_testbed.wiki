@@ -2,11 +2,11 @@
 ## Scenario definition
 This example examines network flows of ten robots where each robot is communicating to the next in a circle.  Topics flow one to one, not one to many as is done in example1.
 
-The `circle_10.py` network configuration was modified from `example1.py` by:
+Rather than using the `miniedit` GUI, it was much simpler to create the `circle_10.py` network configuration from a copy of `example1.py` by:
 
-* adding stations using `addStation`
-* adding links using `addLink`
-* Changing station position values so that the robots are arranged somewhat circularly
+* Adding stations using `addStation`.
+* Adding links using `addLink`.
+* Changing the x, y station position values so that the robots are arranged somewhat circularly.
 
 Here is the resulting `circle_10.py` file:
 

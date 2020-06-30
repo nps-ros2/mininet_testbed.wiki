@@ -77,3 +77,15 @@ Attempts to re-start a new runner hung.  System shutdown failed on each wlan0: `
 # Recent Changes to `mininet_testbed`
 * The environment is updated to use mininet-wifi 2.5 instead of the older mininet-wifi.  Code is modified to account for a Python interface change.
 * The preferred method for creating scenarios is to create the CSV file for communication and to create the Python file for the network setup.  It appears that reported latency is significantly improved.  All demo results need reworked.  Please see [[Designing your Scenario]] for instructions on this new workflow.
+
+# 802.11 mode issue
+In previous performance tests, we were observing extreme latency in data flows.  This went away when we switched to using the `miniedit` GUI to build networks.  It turns out previous tests were based on the adhoc example at `examples/adhoc.py` in mininet-wifi 2.4.3 which configures `ht_cap="HT40+"` on links.  `miniedit` does not apply this configuration.  HT40+ is a High Throughput 40MHz bandwidth configuration introduced in the 802.11n standard.  By removing this setting, performance significantly improves.  A discussion on this mode is available at http://rfmw.em.keysight.com/wireless/helpfiles/89600b/webhelp/subsystems/wlan-mimo/Content/mimo_80211n_overview.htm
+
+With HT40+ setting:
+
+[[plots/with_ht40_latency_points.png]]
+
+Without HT40+ setting:
+
+[[plots/without_ht40_latency_points.png]]
+

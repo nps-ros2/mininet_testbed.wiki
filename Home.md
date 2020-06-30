@@ -99,8 +99,6 @@ For example to plot the latency and loss characteristics captured in the example
     cd ~/gits/mininet_testbed
     ./plot_analytics.py _mininet_test_outfile test
 
-Example demos are available here: [[Demos]].
-
 # Diagnostics
 * Use Wireshark to observe network traffic.  This will show if or when traffic starts at a node.
 * Check for log messages from individual robots in file `_log_<robot name>`.  For example if ROS2 environment variables are not set, it will read: `bash: ros2: command not found`.

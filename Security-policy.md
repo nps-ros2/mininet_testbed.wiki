@@ -4,12 +4,12 @@ ROS2 offers Security through DDS, see https://design.ros2.org/articles/ros2_dds_
 * Access control: restrict authenticated participant
 * Crypotography: encrypt, sign, hash
 
-ROS2 offers several implementations of DDS, see https://index.ros.org/doc/ros2/Concepts/DDS-and-ROS-middleware-implementations.  For example eProsima FastRTPS (default) and RTI Connext (needs license).
+ROS2 offers several implementations of DDS, see https://index.ros.org/doc/ros2/Concepts/DDS-and-ROS-middleware-implementations.  Example implementations include eProsima FastRTPS (default) and RTI Connext (needs license).
 
-Your security configuration consists of your settings for your DDS implementation, see https://design.ros2.org/articles/ros2_dds_security.html.  Specifically, you define security settings for your publishers, subscribers, and topics.  To assist with this, ROS2 provides a `security` command line tool and instructions at https://github.com/ros2/sros2.  When running ROS2, shell variables must be set identifying information about your security settings.
+Your security configuration consists of your settings for your DDS implementation, see https://design.ros2.org/articles/ros2_dds_security.html.  Specifically, define security settings for your publishers, subscribers, and topics.  To assist with this, ROS2 provides a `security` command line tool and instructions at https://github.com/ros2/sros2.  When running ROS2, shell variables must be set identifying information about your security settings.
 
-# Example 1
-In this example we work through [[example 1]] but with traffic encrypted.
+# Example
+In this example we work through the [[example 1]] scenario but with traffic encrypted.
 
 * Create keystore `example1_keys` under path `~/gits/mininet_testbed/security`:
 
@@ -27,7 +27,7 @@ In this example we work through [[example 1]] but with traffic encrypted.
       ros2 security create_key example1_keys /R4
       ros2 security create_key example1_keys /R5
 
-* Define environment variables for security: Put this in your `.bashrc` file:
+* Define environment variables for security: Put this in your `.bashrc` file to instruct ROS2 to use these security policies:
 
       # ROS2 security
       export ROS_SECURITY_ROOT_DIRECTORY=~/gits/mininet_testbed/security/example1_keys
@@ -35,6 +35,6 @@ In this example we work through [[example 1]] but with traffic encrypted.
       export ROS_SECURITY_STRATEGY=Enforce
 
 * Validate packet encryption by capturing and examining packets using Wireshark.
-* For access control, please see https://github.com/ros2/sros2/blob/crystal/SROS2_Linux.md#access-control.
+* For managing access control policy, please see https://github.com/ros2/sros2/blob/crystal/SROS2_Linux.md#access-control.
 
 

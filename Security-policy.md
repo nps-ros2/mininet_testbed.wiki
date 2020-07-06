@@ -27,14 +27,14 @@ In this example we work through [[example 1]] but with traffic encrypted.
       ros2 security create_key example1_keys /R4
       ros2 security create_key example1_keys /R5
 
-* Define environment variables for securiy: Put this in your `.bashrc` file:
+* Define environment variables for security: Put this in your `.bashrc` file:
 
+      # ROS2 security
+      export ROS_SECURITY_ROOT_DIRECTORY=~/gits/mininet_testbed/security/example1_keys
+      export ROS_SECURITY_ENABLE=true
+      export ROS_SECURITY_STRATEGY=Enforce
 
-
-
-      mkdir -p security
-      cd security
-      ros2 security create_keystore example1_keys
-
+* Validate packet encryption by capturing and examining packets using Wireshark.
+* For access control, please see https://github.com/ros2/sros2/blob/crystal/SROS2_Linux.md#access-control.
 
 

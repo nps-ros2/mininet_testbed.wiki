@@ -89,3 +89,5 @@ Without HT40+ setting:
 
 [[plots/without_ht40_latency_points.png]]
 
+# Packet analysis
+In addition to using Wireshark as described in [[Home]], packets can be captured on each network using tcpdump.  Update `mininet_runner.py` to start tcpdump on selected nodes (see `start Wireshark on first node object`) or from the CLI, e.g.: `R1 xterm` then `tcpdump -iR1-wlan0`.  Then use tshark to extract desired fields.

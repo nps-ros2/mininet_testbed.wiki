@@ -15,7 +15,7 @@ ROS2 offers Security through DDS, see https://design.ros2.org/articles/ros2_dds_
 
 ROS2 offers several implementations of DDS, see https://index.ros.org/doc/ros2/Concepts/DDS-and-ROS-middleware-implementations.  Example implementations include eProsima FastRTPS (default) and RTI Connext (needs license).
 
-Your security configuration consists of your settings for your DDS implementation, see https://design.ros2.org/articles/ros2_dds_security.html.  Specifically, define security settings for your publishers, subscribers, and topics.  To assist with this, ROS2 provides a `security` command line tool and instructions at https://github.com/ros2/sros2.  When running ROS2, shell variables must be set identifying information about your security settings.
+Establish your security policy by providing a keystore, keys, and certificates for your robots and topics.  To assist with this, ROS2 provides an sros package which includes a `security` command line tool and instructions at https://github.com/ros2/sros2.  Instruct ROS2 to access your security settings by defining shell variables.
 
 ## Example
 In this example we work through the [[example 1]] scenario but with traffic encrypted.

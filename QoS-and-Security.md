@@ -47,4 +47,4 @@ In this example we work through the [[example 1]] scenario but with traffic encr
 * For managing access control policy, please see https://github.com/ros2/sros2/blob/crystal/SROS2_Linux.md#access-control.
 
 # WiFi Security
-Mininet-WiFi supports common security protocols, e.g. WEP, WPA, WPA2, but these modes apply to Infrastructure mode, not Ad hoc mode, see the Mininet-WiFi manual https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view Section 1.7.1
+Mininet-WiFi supports common security protocols, e.g. WEP, WPA, WPA2.  These modes apply to Infrastructure mode, not Ad hoc mode, see the Mininet-WiFi manual https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view Section 1.7.1

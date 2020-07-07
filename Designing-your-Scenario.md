@@ -1,7 +1,7 @@
 Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Construct your scenario model by creating your communication and network components.
 
 # CSV Scenario Communication Setup
-Model communication flows between robots by defining ROS2 messages that flow between network nodes.  ROS2 communicates between robots using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publication topic name, the size and frequency of the publication, and QoS properties set for the publication (see [[QoS and Security#ROS2 QoS Policy]]).  A subscription consists of the topic name and QoS properties set for the subscription.
+Model communication flows between robots by defining ROS2 messages that flow between network nodes.  ROS2 communicates between robots using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publication topic name, the size and frequency of the publication, and QoS properties for the publication.  A subscription consists of the topic name and QoS properties for the subscription.  Security policies may also be set for robots and topics.  See [[QoS and Security]] for information on setting QoS and Security policies.
 
 Robot swarms are role-based.  First we define publication and subscription topics and assign them to roles.  Then we define robots by name and assign roles to them.
 

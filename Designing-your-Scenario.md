@@ -1,13 +1,13 @@
 Your scenario model consists of your network topology and the messages that communicate across it.  To define your scenario, identify the ROS2 messages that flow between robots and the configuration of robot network.  Construct your scenario model by creating your communication and network components.
 
 # CSV Scenario Communication Setup
-Model communication flows between robots by defining ROS2 messages that flow between network nodes.  ROS2 communicates between robots using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publication topic name, the size and frequency of the publication, and QoS properties set for the publication.  A subscription consists of the topic name and QoS properties set for the subscription.
+Model communication flows between robots by defining ROS2 messages that flow between network nodes.  ROS2 communicates between robots using the DDS communication protocol.  Communication is sent from publishers and is received by registered subscribers.  A publication consists of the publication topic name, the size and frequency of the publication, and QoS properties set for the publication (see [[QoS and Security#ROS2 QoS Policy]]).  A subscription consists of the topic name and QoS properties set for the subscription.
 
 Robot swarms are role-based.  First we define publication and subscription topics and assign them to roles.  Then we define robots by name and assign roles to them.
 
 The publisher, subscriber, and robot properties are defined using comma-separated (CSV) entries in Scenario files as follows, where properties consist of role-based definitions for publication and subscription topics and the names of robots and their role:
 
-* **Publisher** - Define publisher topics by role.  Also defines the QoS policy (defined below) for publishing the topic.  Publisher entries have this format:
+* **Publisher** - Define publisher topics by role.  Also defines the QoS policy for publishing the topic.  Publisher entries have this format:
 
       Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
 
@@ -15,7 +15,7 @@ The publisher, subscriber, and robot properties are defined using comma-separate
 
       Publisher, red_team, odometry, 10, 500, keep_last, 0, reliable, volatile
 
-* **Subscriber** - Define subscriber topics by role.  Also defines the QoS policy (defined below) for the topic.  Subscriber entries have this format:
+* **Subscriber** - Define subscriber topics by role.  Also defines the QoS policy for the topic.  Subscriber entries have this format:
 
       Subscriber, Role, Topic, History, Depth, Reliability, Durability
 
@@ -30,14 +30,6 @@ The publisher, subscriber, and robot properties are defined using comma-separate
   This example assigns robot `R1` to the `GS` role:
 
       Robot, R1, GS
-
-### QoS Policy
-The QoS policy consists of settings for History, Depth, Reliability, and Durability, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
-
-* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
-* `Depth` defines history depth when `History` mode is `keep_last`.
-* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
-* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
 
 # Network Property setup
 Several GUI tools are available for defining complex network configurations, https://dl.acm.org/doi/10.5555/2685617.2685639, https://ieeexplore.ieee.org/document/7148414?reload=true&arnumber=7148414.  We describe working with the `miniedit` tool because it is packaged with mininet-wifi.

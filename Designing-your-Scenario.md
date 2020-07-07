@@ -54,7 +54,10 @@ Here are the steps for building the network topology for your Scenario using `mi
          return net
 
    * While here, you might also wish to rename nodes, change node positions, or rearrange lines to make the code more readable.
-   * You might also want to make adjustments.  See https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Section 5.6.
+   * You will also likely want to make adjustments to the WiFi configuration that cannot be done using the `miniedit` GUI such as changing the Wifi protocol, adjusting the signal strength, or defining the mobility model.  Please consult these resources for identifying what is available and how to make these settings:
+      * The Mininet-WiFi User Manual: https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Sections 2.2 and 5.6.
+      * Usage examples, see the mininet-wifi examples at `~/gits/mininet-wifi/examples`.
+      * Additional resources are listed at [[About Mininet Wifi]].
    * Save your modified Python script.
 
 # Example

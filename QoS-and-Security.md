@@ -1,3 +1,12 @@
+# QoS Policy
+The QoS policy consists of settings for History, Depth, Reliability, and Durability, see https://index.ros.org/doc/ros2/Concepts/About-Quality-of-Service-Settings/.  Here is the QoS syntax for scenario files:
+
+* `History` controls history depth.  Modes are `keep_all` and `keep_last`.  For `keep_last`, use `Depth`.
+* `Depth` defines history depth when `History` mode is `keep_last`.
+* `Reliability` regulates reliability of data received.  Modes are `reliable` and `best_effort`.  For `reliable`, DDS will track transmissions and attempt to repair lost transmissions.  For `best_effort`, DDS will not track transmissions and will not attempt to repair lost transmissions.
+* `Durability` provides durability by transmitting previously transmitted data to readers that join late.  Modes are `transient_local` and `volatile`.
+
+# ROS2 Security Policy
 ROS2 offers Security through DDS, see https://design.ros2.org/articles/ros2_dds_security.html.  Specifically:
 
 * Authentication: identity of participant

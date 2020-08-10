@@ -57,7 +57,7 @@ Or from https://github.com/mininet/mininet/wiki/FAQ#assign-macs:
 
 and
 
-sudo apt-get remove mininet openvswitch-switch
+    sudo apt-get remove mininet openvswitch-switch
 
 Also remove or rename the `~/git/mininet-wifi` repository rather than using checkout to rebuild from this; previously built content makes the rebuild break.
 

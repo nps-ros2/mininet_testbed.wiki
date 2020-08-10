@@ -49,6 +49,16 @@ Ref. https://mininet-wifi.github.io/faq/#uninstall-mininet-wifi.  This might do:
 
     sudo rm -rf /usr/local/bin/mn /usr/local/lib/python*/*/*mininet*
 
+Or from https://github.com/mininet/mininet/wiki/FAQ#assign-macs:
+
+    sudo rm -rf /usr/local/bin/mn /usr/local/bin/mnexec \
+    /usr/local/lib/python*/*/*mininet* \
+    /usr/local/bin/ovs-* /usr/local/sbin/ovs-*
+
+and
+
+sudo apt-get remove mininet openvswitch-switch
+
 Also remove or rename the `~/git/mininet-wifi` repository rather than using checkout to rebuild from this; previously built content makes the rebuild break.
 
 ### Install Mininet-WiFi v2.5

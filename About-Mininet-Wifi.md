@@ -38,8 +38,3 @@ RandomWalk,TruncatedLevyWalk,RandomDirection,RandomWayPoint,GaussMarkov,Referenc
 
 ## Propagation models
 Friis Propagation Loss Model, Log-Distance Propagation Loss Model (DEFAULT ONE), Log-Normal Shadowing Propagation Loss Model, International Telecommunication Union (ITU) Propagation Loss Model and Two-Ray Ground Propagation Loss Model.
-
-## Tutorials
-Section 5.2.1: Mininet-WiFi adds mobility and WiFi inter faces.
-### Tutorial 1
-One access point: simplest.  Mobility allows Mininet-Wifi to emulate many hosts reconnecting between switches.

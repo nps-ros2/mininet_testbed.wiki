@@ -54,7 +54,7 @@ Also remove or rename the `~/git/mininet-wifi` repository rather than using chec
 ### Install Mininet-WiFi v2.5
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 
-**NOTE: v2.5 was pulled back, revert to 2.4.3 after git clone via `git checkout v2.4.3`.**
+**NOTE: v2.5 was pulled back, revert to 2.4.3 after git clone and cd mininet-wifi via `git checkout v2.4.3`.**
 
 For v2.5: Specifically:
 

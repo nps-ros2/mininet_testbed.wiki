@@ -1,4 +1,4 @@
-### Mininet-Wifi resources
+# Mininet-Wifi resources
 
 * Mininet-Wifi Users Manual https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view
 * Mininet-Wifi Wiki: https://mininet-wifi.github.io/
@@ -8,16 +8,9 @@
 * Paper: "Mininet-WiFi: Emulating Software-Defined Wireless Networks": http://dl.ifip.org/db/conf/cnsm/cnsm2015sdn/1570196959.pdf
 * Papers cited by Mininet-WiFi: https://github.com/intrig-unicamp/mininet-wifi/wiki/Publications,-Citations-&-Users
 
-### Mininet resources
-Mininet-Wifi is a fork from Mininet and may have better documentation.
+Mininet-Wifi is a fork from Mininet, see [[About Mininet]].
 
-* Introduction to Mininet: https://github.com/mininet/mininet/wiki/Introduction-to-Mininet
-* Mininet walkthrough: http://mininet.org/walkthrough/
-* A book chapter on Mininet: http://intronetworks.cs.luc.edu/current/html/mininet.html
-* Mininet API: http://mininet.org/api/annotated.html
-* Mininet examples: https://github.com/mininet/mininet/tree/master/examples
-
-# From the Mininet WiFi UM
+## From the Mininet WiFi UM
 The Mininet-WiFi fork of Mininet adds virtualized WiFi stations and access points based on Linux drivers and the 80211_hwsim wireless simulation driver.  It also emulates mobility.
 
 In particular, Mininet WiFi offers Mobility Models and Propagation Models (TC Tool, WMediumd)

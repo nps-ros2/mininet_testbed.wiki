@@ -61,6 +61,8 @@ and
 
 Also remove or rename the `~/git/mininet-wifi` repository rather than using checkout to rebuild from this; previously built content makes the rebuild break.
 
+And remove other repositories installed adjacent to gits, in particular openflow.
+
 ### Install Mininet-WiFi v2.5
 Install: See https://github.com/nps-ros2/mininet_testbed/wiki or https://github.com/intrig-unicamp/mininet-wifi
 

@@ -29,7 +29,7 @@ Define an ad-hoc network of five stations to support network traffic for the fiv
 
 The view might look as follows:
 
-[[screenshots/miniedit_example1.png]]
+[[screenshots/miniedit_wifi_example1.png]]
 
 Here is the saved file:
 

@@ -9,7 +9,7 @@ Here is the network configuration:
 
 [[screenshots/miniedit_example1.png]]
 
-Here is the network setup script:
+Here is the network setup script.  The line `wifi_qos = {'bw':50,'delay':'2ms','loss':1,'max_queue_size':10,'jitter':'1'}` attempts to suggest WiFi QoS by setting link delay to 2 ms, packet loss to 1%, maximum queue size to 10, and jitter to 1 ms.
 
     #!/usr/bin/python
     
@@ -67,7 +67,7 @@ Here is the network setup script:
         setLogLevel( 'info' )
         myNetwork()
 
-Here is the scenario file example1.csv, which is the same:
+Here is scenario file example1.csv, which is the same as example1.csv in the mininet-wifi example:
 
     # Publisher, Role, Topic, Frequency, Size, History, Depth, Reliability, Durability
     Publisher, GS, odometry, 10, 500, keep_last, 0, reliable, volatile
@@ -82,7 +82,7 @@ Here is the scenario file example1.csv, which is the same:
     Robot, R4, red_team
     Robot, R5, red_team
 
-Here are the plots, showing that latency and loss are effectively being applied using TC, but WiFi properties of traffic contention, transmission power, and mobility are not modeled:
+Here are the plots, showing that latency and loss are effectively being applied using TC, but WiFi properties such as traffic contention, transmission power, mobility, and WiFi protocols are not modeled:
 
 [[plots/example1_tc_latency.png]]
 

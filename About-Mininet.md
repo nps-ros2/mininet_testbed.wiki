@@ -11,7 +11,7 @@ Install from package:
 
     sudo git install mininet
 
-Get examples:
+Download examples:
 
     mkdir ~/gits
     cd gits

@@ -1,5 +1,4 @@
 # Mininet resources
-Mininet-Wifi is a fork from Mininet and may have better documentation.
 
 * Introduction to Mininet: https://github.com/mininet/mininet/wiki/Introduction-to-Mininet
 * Mininet walkthrough: http://mininet.org/walkthrough/
@@ -7,3 +6,13 @@ Mininet-Wifi is a fork from Mininet and may have better documentation.
 * Mininet API: http://mininet.org/api/annotated.html
 * Mininet examples: https://github.com/mininet/mininet/tree/master/examples
 
+# Install
+Install from package:
+
+    sudo git install mininet
+
+Get examples:
+
+    mkdir ~/gits
+    cd gits
+    git clone git://github.com/mininet/mininet

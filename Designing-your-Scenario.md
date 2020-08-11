@@ -59,5 +59,5 @@ Publisher, subscriber, and robot properties are defined using comma-separated va
       Robot, R1, GS
 
 # Example
-Please see [[Example 1]] which describes the steps for defining a 5-robot swarm scenario, simulating it, and then plotting network traffic results.
+Please see [[Example 1 mininet]] which describes the steps for defining a 5-robot swarm scenario, simulating it, and then plotting network traffic results.
 

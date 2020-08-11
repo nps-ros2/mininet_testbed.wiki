@@ -24,7 +24,7 @@ Wireless Medium emulation (Section 1.5): TC, WMediumd
     * Isoltes WiFi interfaces.
     * Implements backoff algorithm (TC just uses FIFO)
     * Evokes association based on signal level.
-    * QoS parameters use Gax Evaluation Methodology matrix instead.
+    * QoS values are more accurately simulated.
 
 ## Mobility models
 RandomWalk,TruncatedLevyWalk,RandomDirection,RandomWayPoint,GaussMarkov,ReferencePont, timeVariantCommunity.

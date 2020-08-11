@@ -16,17 +16,9 @@ Also, source the ROS2 Crystal setup script in order to set up environment variab
 
 
 ## Mininet
-Install Mininet or Mininet-WiFi but not both.  To install Mininet:
+Install Mininet:
 
     sudo apt install mininet
-
-Or instead to install Mininet-WiFi v2.5+ (or v2.3.7, see [[Notes]]) from source from its repository at https://github.com/intrig-unicamp/mininet-wifi:
-
-    mkdir ~/gits
-    cd ~/gits
-    git clone https://github.com/intrig-unicamp/mininet-wifi
-    cd mininet-wifi
-    sudo util/install.sh -Wlnfv
 
 ## mininet_testbed
 Clone this repository:
@@ -66,7 +58,7 @@ Once you have collected enough log data, type `exit` or press `Ctrl-D` to cleanl
 
     sudo mn -c
 
-## The packet log
+## Packet log
 The mininet runner logs information that flows between robots.  In the example run above we generated data in output log file `_mininet_test_outfile`.  This log file contains CSV entries for each message transmitted and each message received.  Here are the transmit and receive fields that get written to the log:
 
 * Transmit:
@@ -77,14 +69,14 @@ The mininet runner logs information that flows between robots.  In the example r
 
       from, to, topic, tx index, rx index, message size, timestamp
 
-## The message structure
+## Message structure
 To manage logging for analysis, transmitted data includes the publisher name and the transmit index.  As a result, the actual payload size is the requested size plus the length of the publisher name plus four bytes for the transmit index.  Here is the `TestbedMessage.msg` file that defines the message content that is transferred from publishers to subscribers:
 
     string publisher_name
     uint32 tx_index
     string message
 
-## The CLI
+## mininet CLI
 Once the mininet runner has configured the network and started the robots in their respective network namespaces, it opens the Mininet command line interface (CLI).  From here you can spawn commands that run on specific stations, where station names are robot names.  This allows experimentation on nodes while the simulation is running.  Here are some example commands run at the station assigned to robot R1:
 
 * Batch-open an `xterm` window in R1's network namespace where you can for example enter Ping commands to other stations (default IP addresses start at 10.0.0.1):
@@ -109,7 +101,7 @@ For example to plot the latency and loss characteristics captured in the example
 * Check the contents of your log output file to see what messages are being sent or received.  Or just run `plot_analytics.py` to inspect the plots.
 
 # Limitations
-There are inherent limitations in modeling network behavior.  These limitations become overwhelming when attempting to scale up to large network sizes, resulting in unrealistic and inconsistent communication failure.  Limitations include:
+There are inherent limitations in modeling network behavior.  These limitations can impact test results when attempting to scale up to large network sizes, resulting in unrealistic measurements and inconsistent communication failure.  Limitations include:
 
 * Modeling the whole network within operating system's networking system.
 * How the WiFi devices are simulated.

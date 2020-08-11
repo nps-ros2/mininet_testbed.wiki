@@ -59,6 +59,9 @@ Also remove or rename the `~/git/mininet-wifi` repository rather than using chec
 
 And remove other repositories installed adjacent to gits that mininet-wifi places there, in particular openflow.
 
+# miniedit
+When using mininet-wifi miniedit you will likely want to make adjustments to the WiFi configuration that cannot be done using the `miniedit` GUI such as changing the Wifi protocol, adjusting the signal strength, or defining the mobility model.  Please consult the Mininet-WiFi User Manual: https://usermanual.wiki/Pdf/mininetwifidraftmanual.297704656/view.  For example to add mobility, see Sections 2.2 and 5.6.  For usage examples please see the mininet-wifi examples at `~/gits/mininet-wifi/examples`.
+
 # mininet-wifi experimentation
 In previous performance tests, we were observing excessive latency during packet transmissioin.  When we switched to configuring networks using the `miniedit` GUI, latency reduced significantly from 17 ms to 1.6 ms.  It turns out previous tests configured the 802.11 High Through capacity mode to "HT40+" for links because the Ad-hoc Wifi example for mininet-wifi v2.4.3 at `examples/adhoc.py` did this.  The default `miniedit` configuration does not make this setting.  HT40+ is a High Throughput 40MHz bandwidth configuration introduced in the 802.11n standard.  A discussion on this mode is available at http://rfmw.em.keysight.com/wireless/helpfiles/89600b/webhelp/subsystems/wlan-mimo/Content/mimo_80211n_overview.htm
 

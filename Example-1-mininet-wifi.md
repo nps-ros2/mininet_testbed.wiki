@@ -170,10 +170,10 @@ Now edit this file to make it compatible with the mininet runner.  Here, we addi
         myNetwork()
     
 # Run the scenario:
-Run the example scenario using the mininet runner, specifying the `example1.py` Python network setup file, the `example1.csv` CSV communication setup file, and `_mininet_test_outfile` for the name of the new log output file:
+Run the example scenario using the mininet runner, specifying the `example1_mod.py` Python network setup file, the `example1.csv` CSV communication setup file, and `_mininet_test_outfile` for the name of the new log output file:
 
     cd ~/gits/mininet_testbed
-    ./mininet_runner.bash scenarios/example1.py scenarios/example1.csv _mininet_test_outfile
+    ./mininet_runner.bash scenarios/example1_mod.py scenarios/example1.csv _mininet_test_outfile
 
 When the mininet_runner begins, it displays the contents of the CSV file, actions taken in setting up the network topology, and the commands used for starting the ROS2 robots in their respective network namespaces.
 

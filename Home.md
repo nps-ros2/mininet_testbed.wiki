@@ -16,7 +16,14 @@ Also, source the ROS2 Crystal setup script in order to set up environment variab
 
 
 ## Mininet
-Install Mininet:
+Install Mininet.  First, determine whether you want mininet or mininet-wifi.:
+
+Modeler | Connection | Propagation loss model
+--- | --- | ---
+mininet-wifi | Wifi Stations and Access Points | Wmediumd based on the mac80211_hwsim Kernel driver
+mininet | Network Hosts | Traffic Control (TC) which controls the Linux Kernel packet scheduler
+
+Please see [[About Mininet]] and [[About Mininet Wifi]].  Either may be used, but mininet-wifi is difficult to configure.  To install mininet:
 
     sudo apt install mininet
 

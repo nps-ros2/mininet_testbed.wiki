@@ -1,9 +1,4 @@
-This example examines the same scenario as that of [[Example 1 mininet wifi]] but using mininet instead of mininet-wifi.  Hosts are used instead of ad-hoc WiFi stations and are connected together through a network switch.  Loss is controlled using TC instead of Wmediumd.  Differences are clarified in this table:
-
-Modeler | Connection | Propagation loss model
---- | --- | ---
-mininet-wifi | ad-hoc Wifi Station | Wmediumd based on mac80211_hwsim Kernel driver
-mininet | Network Host | Traffic Control (TC) which controls the Linux Kernel packet scheduler
+This example examines the same scenario as that of [[Example 1 mininet wifi]] but using mininet instead of mininet-wifi.  Hosts are used instead of ad-hoc WiFi stations and are connected together through a network switch.  Loss is controlled using TC instead of Wmediumd.  
 
 Here is the network configuration:
 

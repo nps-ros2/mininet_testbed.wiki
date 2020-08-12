@@ -18,7 +18,7 @@ ROS2 offers several implementations of DDS, see https://index.ros.org/doc/ros2/C
 Establish your security policy by providing a keystore, keys, and certificates for your robots and topics.  To assist with this, ROS2 provides an sros package which includes a `security` command line tool and instructions at https://github.com/ros2/sros2.  Instruct ROS2 to access your security settings by defining shell variables.
 
 ## Example
-In this example we work through the [[example 1]] scenario but with traffic encrypted.
+In this example we work through the [[example 1 mininet]] scenario but with traffic encrypted.
 
 * Create keystore `example1_keys` under path `~/gits/mininet_testbed/security`:
 

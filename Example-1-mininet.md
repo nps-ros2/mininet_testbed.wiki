@@ -4,7 +4,7 @@ Here is the network configuration:
 
 [[screenshots/miniedit_example1.png]]
 
-Here is the network setup script.  The line `wifi_qos = {'bw':50,'delay':'2ms','loss':1,'max_queue_size':10,'jitter':'1'}` attempts to suggest WiFi QoS by setting link delay to 2 ms, packet loss to 1%, maximum queue size to 10, and jitter to 1 ms.
+Here is the network setup script example1.py.  The line `wifi_qos = {'bw':50,'delay':'2ms','loss':1,'max_queue_size':10,'jitter':'1'}` attempts to suggest WiFi QoS by setting link delay to 2 ms, packet loss to 1%, maximum queue size to 10, and jitter to 1 ms.
 
     #!/usr/bin/python
     

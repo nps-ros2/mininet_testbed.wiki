@@ -59,7 +59,7 @@ Once you have defined your swarm scenario, run your simulation by typing: `./min
 For example type this to run the `example1.csv` scenario, saving the output log to file `_mininet_test_outfile`:
 
     cd ~/gits/mininet_testbed
-    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1.py ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
+    ./mininet_runner.bash ~/gits/mininet_testbed/scenarios/example1_mod.py ~/gits/mininet_testbed/scenarios/example1.csv _mininet_test_outfile
 
 Once you have collected enough log data, type `exit` or press `Ctrl-D` to cleanly stop the simulation.  If the Mininet configuration gets broken because a previous run did not end cleanly, type this to clean up:
 

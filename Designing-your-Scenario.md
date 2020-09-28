@@ -10,6 +10,10 @@ Build your network topology using the `miniedit` GUI:
 
 1. Start the `miniedit` GUI network editor:
 
+        ~/gits/mininet/examples/miniedit.py
+
+    or if using mininet-wifi:
+
         ~/gits/mininet-wifi/examples/miniedit.py
 
 1. Build your scenario's network configuration using the `miniedit` GUI.  A reference for using this GUI is at http://www.brianlinkletter.com/how-to-use-miniedit-mininets-graphical-user-interface/.

@@ -11,7 +11,7 @@ Install from package:
 
     sudo git install mininet
 
-Download examples:
+Download mininet source to get its `miniedit.py` editor and its examples:
 
     mkdir ~/gits
     cd gits
